@@ -1,0 +1,25 @@
+// OMNI v2.3.0: Game Dev NPC + Computer Vision + Robotics PID Control
+model AutonomousGameBot {
+    camera_frame: tensor<f32, [5, 5]>
+    edge_kernel: tensor<f32, [3, 3]>
+
+    // 1. Computer Vision: Extract 3x3 visual features from 5x5 camera/minimap frame
+    vision_features = conv2d(camera_frame, edge_kernel)
+
+    // 2. Game Development Spatial Math: Distance to target & smooth movement interpolation
+    dist_to_enemy = distance(10.0, 20.0, 14.0, 23.0)
+    smooth_speed = clamp(lerp(0.0, 100.0, 0.65), 10.0, 80.0)
+
+    // 3. Robotics / Autonomous Driving Steering Controller (PID)
+    steering_angle = pid(0.0, 1.8, 0.45, 0.05, 0.12)
+
+    // 4. Symbolic Safety Rule + Constrained Tactical LLM Decision
+    rule SafeNavigation(dist_to_enemy) {
+        require dist_to_enemy > 2.0 && smooth_speed <= 80.0
+    }
+
+    tactic = llm_constrained(
+        "Enemy distance is {dist_to_enemy}, speed {smooth_speed}, steering {steering_angle}. Choose tactic.",
+        "FLANK_LEFT | HOLD_POSITION | ENGAGE_TARGET"
+    )
+}

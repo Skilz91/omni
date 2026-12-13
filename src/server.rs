@@ -6,7 +6,7 @@ pub fn start_api_server(filename: &str, ast: &[Stmt], port: u16) {
     let addr = format!("0.0.0.0:{}", port);
     let server = Server::http(&addr).unwrap_or_else(|e| panic!("Failed to start OMNI API Server: {}", e));
 
-    println!("\n=== OMNI v2.0.0 COMMERCIAL CLOUD API SERVER ===");
+    println!("\n=== OMNI v2.7.0 COMMERCIAL CLOUD API SERVER ===");
     println!("Loaded AI Program : {}", filename);
     println!("Live Endpoint     : POST http://localhost:{}/predict", port);
     println!("Health Check      : GET  http://localhost:{}/health", port);
@@ -17,9 +17,10 @@ pub fn start_api_server(filename: &str, ast: &[Stmt], port: u16) {
         let method = request.method().as_str().to_string();
 
         if method == "GET" && url == "/health" {
-            let json = r#"{"status":"online","engine":"OMNI v2.0.0","zero_python":true}"#;
+            let json = r#"{"status":"online","engine":"OMNI v2.7.0","zero_python":true}"#;
             let header = Header::from_bytes(&b"Content-Type"[..], &b"application/json"[..]).unwrap();
-            let _ = request.respond(Response::from_string(json).with_header(header));
+                    let cors = Header::from_bytes(&b"Access-Control-Allow-Origin"[..], &b"*"[..]).unwrap();
+            let _ = request.respond(Response::from_string(json).with_header(header).with_header(cors));
             continue;
         }
 
@@ -65,13 +66,15 @@ pub fn start_api_server(filename: &str, ast: &[Stmt], port: u16) {
                     );
                     println!("[API RESPONSE] 200 OK -> {}\n", response_json);
                     let header = Header::from_bytes(&b"Content-Type"[..], &b"application/json"[..]).unwrap();
-                    let _ = request.respond(Response::from_string(response_json).with_header(header));
+                    let cors = Header::from_bytes(&b"Access-Control-Allow-Origin"[..], &b"*"[..]).unwrap();
+                    let _ = request.respond(Response::from_string(response_json).with_header(header).with_header(cors));
                 }
                 Err(err) => {
                     let err_json = format!(r#"{{"status":"blocked","reason":"{}"}}"#, err.replace('"', "'"));
                     println!("[API BLOCKED] 403 Forbidden -> {}\n", err_json);
                     let header = Header::from_bytes(&b"Content-Type"[..], &b"application/json"[..]).unwrap();
-                    let _ = request.respond(Response::from_string(err_json).with_status_code(403).with_header(header));
+                    let cors = Header::from_bytes(&b"Access-Control-Allow-Origin"[..], &b"*"[..]).unwrap();
+                    let _ = request.respond(Response::from_string(err_json).with_status_code(403).with_header(header).with_header(cors));
                 }
             }
             continue;

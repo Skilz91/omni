@@ -53,8 +53,71 @@ impl<'a> Parser<'a> {
         Err("Syntax Error: Unclosed '{' block".into())
     }
 
+    fn parse_arg_list(&mut self) -> Result<Vec<Expr>, String> {
+        self.expect(Token::LParen)?;
+        let mut args = Vec::new();
+        if self.peek() != Some(&Token::RParen) {
+            loop {
+                args.push(self.parse_expr()?);
+                if self.peek() == Some(&Token::Comma) {
+                    self.advance();
+                } else {
+                    break;
+                }
+            }
+        }
+        self.expect(Token::RParen)?;
+        Ok(args)
+    }
+
     fn parse_stmt(&mut self) -> Result<Stmt, String> {
         match self.peek().cloned() {
+            Some(Token::Import) => {
+                self.advance();
+                match self.advance() {
+                    Some(Token::StringLit(path)) => Ok(Stmt::Import(path)),
+                    _ => Err("Expected file path string after 'import'".into()),
+                }
+            }
+            Some(Token::Struct) => {
+                self.advance();
+                let name = match self.advance() {
+                    Some(Token::Ident(s)) => s,
+                    _ => return Err("Expected struct name after 'struct'".into()),
+                };
+                self.expect(Token::LBrace)?;
+                let mut fields = Vec::new();
+                while let Some(tok) = self.peek() {
+                    if *tok == Token::RBrace {
+                        self.advance();
+                        break;
+                    }
+                    let field_name = match self.advance() {
+                        Some(Token::Ident(s)) => s,
+                        _ => return Err("Expected field name in struct".into()),
+                    };
+                    self.expect(Token::Colon)?;
+                    let type_str = match self.advance() {
+                        Some(Token::Tensor) => {
+                            while let Some(t) = self.peek() {
+                                if *t == Token::Greater {
+                                    self.advance();
+                                    break;
+                                }
+                                self.advance();
+                            }
+                            "tensor".into()
+                        }
+                        Some(t) => format!("{:?}", t),
+                        None => "any".into(),
+                    };
+                    if self.peek() == Some(&Token::Comma) {
+                        self.advance();
+                    }
+                    fields.push((field_name, type_str));
+                }
+                Ok(Stmt::StructDef { name, fields })
+            }
             Some(Token::Model) => {
                 self.advance();
                 let name = match self.advance() {
@@ -71,9 +134,23 @@ impl<'a> Parser<'a> {
                     _ => return Err("Expected function name after 'fn'".into()),
                 };
                 self.expect(Token::LParen)?;
+                let mut params = Vec::new();
+                if self.peek() != Some(&Token::RParen) {
+                    loop {
+                        match self.advance() {
+                            Some(Token::Ident(p)) => params.push(p),
+                            _ => return Err("Expected parameter name in function signature".into()),
+                        }
+                        if self.peek() == Some(&Token::Comma) {
+                            self.advance();
+                        } else {
+                            break;
+                        }
+                    }
+                }
                 self.expect(Token::RParen)?;
                 let body = self.parse_block()?;
-                Ok(Stmt::FnDef { name, body })
+                Ok(Stmt::FnDef { name, params, body })
             }
             Some(Token::Call) => {
                 self.advance();
@@ -81,9 +158,36 @@ impl<'a> Parser<'a> {
                     Some(Token::Ident(s)) => s,
                     _ => return Err("Expected function name after 'call'".into()),
                 };
-                self.expect(Token::LParen)?;
-                self.expect(Token::RParen)?;
-                Ok(Stmt::CallFn(name))
+                let args = self.parse_arg_list()?;
+                Ok(Stmt::CallFn { name, args })
+            }
+            Some(Token::For) => {
+                self.advance();
+                let var = match self.advance() {
+                    Some(Token::Ident(s)) => s,
+                    _ => return Err("Expected loop variable after 'for'".into()),
+                };
+                self.expect(Token::In)?;
+                let iterable = self.parse_expr()?;
+                let body = self.parse_block()?;
+                Ok(Stmt::For { var, iterable, body })
+            }
+            Some(Token::While) => {
+                self.advance();
+                let condition = self.parse_expr()?;
+                let body = self.parse_block()?;
+                Ok(Stmt::While { condition, body })
+            }
+            Some(Token::Try) => {
+                self.advance();
+                let try_body = self.parse_block()?;
+                self.expect(Token::Catch)?;
+                let err_var = match self.advance() {
+                    Some(Token::Ident(s)) => s,
+                    _ => return Err("Expected error variable name after 'catch'".into()),
+                };
+                let catch_body = self.parse_block()?;
+                Ok(Stmt::TryCatch { try_body, err_var, catch_body })
             }
             Some(Token::Epoch) => {
                 self.advance();
@@ -140,10 +244,9 @@ impl<'a> Parser<'a> {
                 Ok(Stmt::Return(expr))
             }
             Some(Token::Ident(name)) => {
-                // Check for Tensor Declaration: name: tensor<f32, [rows, cols]>
                 if self.tokens.get(self.pos + 1) == Some(&Token::Colon) {
-                    self.advance(); // name
-                    self.advance(); // :
+                    self.advance();
+                    self.advance();
                     self.expect(Token::Tensor)?;
                     self.expect(Token::Less)?;
                     let dtype = format!("{:?}", self.advance().unwrap_or(Token::F32));
@@ -163,10 +266,21 @@ impl<'a> Parser<'a> {
                     return Ok(Stmt::TensorDecl { name, dtype, rows, cols });
                 }
 
-                // Check for Variable Assignment: name = expr
+                if self.tokens.get(self.pos + 1) == Some(&Token::Dot) && self.tokens.get(self.pos + 3) == Some(&Token::Assign) {
+                    self.advance();
+                    self.advance();
+                    let field = match self.advance() {
+                        Some(Token::Ident(f)) => f,
+                        _ => return Err("Expected field name after '.'".into()),
+                    };
+                    self.advance();
+                    let value = self.parse_expr()?;
+                    return Ok(Stmt::FieldAssign { object: name, field, value });
+                }
+
                 if self.tokens.get(self.pos + 1) == Some(&Token::Assign) {
-                    self.advance(); // name
-                    self.advance(); // =
+                    self.advance();
+                    self.advance();
                     let value = self.parse_expr()?;
                     return Ok(Stmt::Assign { target: name, value });
                 }
@@ -182,7 +296,6 @@ impl<'a> Parser<'a> {
         }
     }
 
-    // Precedence Climbing Expression Parser: Logical -> Comparison -> Add/Sub -> Mul/Div/MatMul -> Primary
     fn parse_expr(&mut self) -> Result<Expr, String> {
         self.parse_logical()
     }
@@ -237,7 +350,7 @@ impl<'a> Parser<'a> {
     }
 
     fn parse_factor(&mut self) -> Result<Expr, String> {
-        let mut left = self.parse_primary()?;
+        let mut left = self.parse_postfix()?;
         while let Some(tok) = self.peek() {
             let op = match tok {
                 Token::Star => BinOp::Mul,
@@ -246,10 +359,33 @@ impl<'a> Parser<'a> {
                 _ => break,
             };
             self.advance();
-            let right = self.parse_primary()?;
+            let right = self.parse_postfix()?;
             left = Expr::Binary { left: Box::new(left), op, right: Box::new(right) };
         }
         Ok(left)
+    }
+
+    // Handles chained dot access (obj.field) AND indexing (list[0] or map["key"])
+    fn parse_postfix(&mut self) -> Result<Expr, String> {
+        let mut expr = self.parse_primary()?;
+        loop {
+            if self.peek() == Some(&Token::Dot) {
+                self.advance();
+                let field = match self.advance() {
+                    Some(Token::Ident(f)) => f,
+                    _ => return Err("Expected field name after '.'".into()),
+                };
+                expr = Expr::FieldAccess { object: Box::new(expr), field };
+            } else if self.peek() == Some(&Token::LBracket) {
+                self.advance();
+                let idx_expr = self.parse_expr()?;
+                self.expect(Token::RBracket)?;
+                expr = Expr::Index { target: Box::new(expr), index: Box::new(idx_expr) };
+            } else {
+                break;
+            }
+        }
+        Ok(expr)
     }
 
     fn parse_primary(&mut self) -> Result<Expr, String> {
@@ -261,7 +397,47 @@ impl<'a> Parser<'a> {
                 self.expect(Token::RParen)?;
                 Ok(expr)
             }
-            Some(tok @ (Token::Ident(_) | Token::Relu | Token::Softmax | Token::Mse | Token::Grad | Token::Train | Token::Infer | Token::Llm | Token::LlmConstrained | Token::Load | Token::Save)) => {
+            // Dynamic List Literal: [item1, item2, ...]
+            Some(Token::LBracket) => {
+                let mut items = Vec::new();
+                if self.peek() != Some(&Token::RBracket) {
+                    loop {
+                        items.push(self.parse_expr()?);
+                        if self.peek() == Some(&Token::Comma) {
+                            self.advance();
+                        } else {
+                            break;
+                        }
+                    }
+                }
+                self.expect(Token::RBracket)?;
+                Ok(Expr::List(items))
+            }
+            // Dynamic Map / Dictionary Literal: {"key": val, ...}
+            Some(Token::LBrace) => {
+                let mut entries = Vec::new();
+                if self.peek() != Some(&Token::RBrace) {
+                    loop {
+                        let key = match self.advance() {
+                            Some(Token::StringLit(s)) => s,
+                            Some(Token::Ident(s)) => s,
+                            _ => return Err("Expected string key in map literal".into()),
+                        };
+                        self.expect(Token::Colon)?;
+                        let val = self.parse_expr()?;
+                        if self.peek() == Some(&Token::Comma) {
+                            self.advance();
+                        }
+                        entries.push((key, val));
+                        if self.peek() == Some(&Token::RBrace) {
+                            break;
+                        }
+                    }
+                }
+                self.expect(Token::RBrace)?;
+                Ok(Expr::Map(entries))
+            }
+            Some(tok @ (Token::Ident(_) | Token::Relu | Token::Softmax | Token::Mse | Token::Grad | Token::Train | Token::Infer | Token::Llm | Token::LlmConstrained | Token::Load | Token::Save | Token::Len | Token::Push | Token::Conv2d | Token::Pid | Token::Distance | Token::Lerp | Token::Clamp | Token::Random | Token::CaptureFrame | Token::LoadImage | Token::Shell | Token::SerialSend | Token::HttpGet | Token::Speak | Token::ListenMic | Token::SqlQuery | Token::MongoExec | Token::Tensor3d | Token::Conv3d | Token::Project3d | Token::LogicGate | Token::FftMagnitude | Token::CircuitSolve)) => {
                 let name = match tok {
                     Token::Ident(s) => s,
                     Token::Relu => "relu".into(),
@@ -274,33 +450,66 @@ impl<'a> Parser<'a> {
                     Token::LlmConstrained => "llm_constrained".into(),
                     Token::Load => "load".into(),
                     Token::Save => "save".into(),
+                    Token::Len => "len".into(),
+                    Token::Push => "push".into(),
+                    Token::Conv2d => "conv2d".into(),
+                    Token::Pid => "pid".into(),
+                    Token::Distance => "distance".into(),
+                    Token::Lerp => "lerp".into(),
+                    Token::Clamp => "clamp".into(),
+                    Token::Random => "random".into(),
+                    Token::CaptureFrame => "capture_frame".into(),
+                    Token::LoadImage => "load_image".into(),
+                    Token::Shell => "shell".into(),
+                    Token::SerialSend => "serial_send".into(),
+                    Token::HttpGet => "http_get".into(),
+                    Token::Speak => "speak".into(),
+                    Token::ListenMic => "listen_mic".into(),
+                    Token::SqlQuery => "sql_query".into(),
+                    Token::MongoExec => "mongo_exec".into(),
+                    Token::Tensor3d => "tensor3d".into(),
+                    Token::Conv3d => "conv3d".into(),
+                    Token::Project3d => "project_3d".into(),
+                    Token::LogicGate => "logic_gate".into(),
+                    Token::FftMagnitude => "fft_magnitude".into(),
+                    Token::CircuitSolve => "circuit_solve".into(),
                     _ => unreachable!(),
                 };
+
                 if self.peek() == Some(&Token::LParen) {
-                    self.advance();
-                    let mut args = Vec::new();
-                    if self.peek() != Some(&Token::RParen) {
-                        loop {
-                            args.push(self.parse_expr()?);
-                            if self.peek() == Some(&Token::Comma) {
-                                self.advance();
-                            } else {
-                                break;
-                            }
-                        }
-                    }
-                    self.expect(Token::RParen)?;
-                    Ok(Expr::Call { func: name, args })
-                } else {
-                    Ok(Expr::Ident(name))
+                    let args = self.parse_arg_list()?;
+                    return Ok(Expr::Call { func: name, args });
                 }
+
+                if self.peek() == Some(&Token::LBrace) && name.chars().next().map(|c| c.is_uppercase()).unwrap_or(false) {
+                    self.advance();
+                    let mut fields = Vec::new();
+                    while let Some(t) = self.peek() {
+                        if *t == Token::RBrace {
+                            self.advance();
+                            break;
+                        }
+                        let f_name = match self.advance() {
+                            Some(Token::Ident(s)) => s,
+                            _ => return Err("Expected field name in struct initializer".into()),
+                        };
+                        self.expect(Token::Colon)?;
+                        let f_val = self.parse_expr()?;
+                        if self.peek() == Some(&Token::Comma) {
+                            self.advance();
+                        }
+                        fields.push((f_name, f_val));
+                    }
+                    return Ok(Expr::StructInit { struct_name: name, fields });
+                }
+
+                Ok(Expr::Ident(name))
             }
             other => Err(format!("Syntax Error: Unexpected token in expression: {:?}", other)),
         }
     }
 }
 
-// Compile-Time AST Shape & Static Verifier
 pub fn verify_ast(stmts: &[Stmt]) -> Result<(), String> {
     let mut shapes: HashMap<String, (usize, usize)> = HashMap::new();
     collect_shapes(stmts, &mut shapes);
@@ -310,16 +519,26 @@ pub fn verify_ast(stmts: &[Stmt]) -> Result<(), String> {
 fn collect_shapes(stmts: &[Stmt], shapes: &mut HashMap<String, (usize, usize)>) {
     for stmt in stmts {
         match stmt {
+            Stmt::Import(path) => println!("[AST VERIFIED] Module Import: '{}'", path),
+            Stmt::StructDef { name, fields } => println!("[AST VERIFIED] Registered Struct '{}' ({} fields)", name, fields.len()),
             Stmt::TensorDecl { name, dtype, rows, cols } => {
                 println!("[AST VERIFIED] Tensor '{}': <{}, [{}, {}]>", name, dtype, rows, cols);
                 shapes.insert(name.clone(), (*rows, *cols));
             }
-            Stmt::FnDef { body, .. } | Stmt::ModelDef { body, .. } | Stmt::Epoch { body, .. } => {
+            Stmt::FnDef { name, params, body } => {
+                println!("[AST VERIFIED] Registered Function 'fn {}({:?})'", name, params);
+                collect_shapes(body, shapes);
+            }
+            Stmt::ModelDef { body, .. } | Stmt::Epoch { body, .. } | Stmt::For { body, .. } | Stmt::While { body, .. } => {
                 collect_shapes(body, shapes);
             }
             Stmt::If { then_branch, else_branch, .. } => {
                 collect_shapes(then_branch, shapes);
                 collect_shapes(else_branch, shapes);
+            }
+            Stmt::TryCatch { try_body, catch_body, .. } => {
+                collect_shapes(try_body, shapes);
+                collect_shapes(catch_body, shapes);
             }
             _ => {}
         }
@@ -359,12 +578,16 @@ fn verify_stmts(stmts: &[Stmt], shapes: &mut HashMap<String, (usize, usize)>) ->
             Stmt::Rule { name, constraints } => {
                 println!("[AST VERIFIED] Formal Symbolic Rule '{}' ({} compound constraints)", name, constraints.len());
             }
-            Stmt::FnDef { body, .. } | Stmt::ModelDef { body, .. } | Stmt::Epoch { body, .. } => {
+            Stmt::FnDef { body, .. } | Stmt::ModelDef { body, .. } | Stmt::Epoch { body, .. } | Stmt::For { body, .. } | Stmt::While { body, .. } => {
                 verify_stmts(body, shapes)?;
             }
             Stmt::If { then_branch, else_branch, .. } => {
                 verify_stmts(then_branch, shapes)?;
                 verify_stmts(else_branch, shapes)?;
+            }
+            Stmt::TryCatch { try_body, catch_body, .. } => {
+                verify_stmts(try_body, shapes)?;
+                verify_stmts(catch_body, shapes)?;
             }
             _ => {}
         }

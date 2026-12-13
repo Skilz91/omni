@@ -4,26 +4,40 @@ use logos::Logos;
 #[logos(skip r"[ \t\n\f]+")]
 #[logos(skip r"//[^\n]*")]
 pub enum Token {
-    // Structural & Control Flow Keywords
+    // Structural & Module Keywords
+    #[token("import")]
+    Import,
+    #[token("struct")]
+    Struct,
     #[token("fn")]
     Fn,
     #[token("call")]
     Call,
     #[token("model")]
     Model,
+    // Control Flow & Error Handling
     #[token("epoch")]
     Epoch,
+    #[token("for")]
+    For,
+    #[token("in")]
+    In,
+    #[token("while")]
+    While,
     #[token("if")]
     If,
     #[token("else")]
     Else,
+    #[token("try")]
+    Try,
+    #[token("catch")]
+    Catch,
     #[token("rule")]
     Rule,
     #[token("require")]
     Require,
     #[token("return")]
     Return,
-
     // AI & Tensor Primitives
     #[token("tensor")]
     Tensor,
@@ -47,7 +61,52 @@ pub enum Token {
     Load,
     #[token("save")]
     Save,
-
+    #[token("len")]
+    Len,
+    #[token("push")]
+    Push,
+    #[token("conv2d")]
+    Conv2d,
+    #[token("pid")]
+    Pid,
+    #[token("distance")]
+    Distance,
+    #[token("lerp")]
+    Lerp,
+    #[token("clamp")]
+    Clamp,
+    #[token("random")]
+    Random,
+    #[token("capture_frame")]
+    CaptureFrame,
+    #[token("load_image")]
+    LoadImage,
+    #[token("shell")]
+    Shell,
+    #[token("serial_send")]
+    SerialSend,
+    #[token("http_get")]
+    HttpGet,
+    #[token("speak")]
+    Speak,
+    #[token("listen_mic")]
+    ListenMic,
+    #[token("sql_query")]
+    SqlQuery,
+    #[token("mongo_exec")]
+    MongoExec,
+    #[token("tensor3d")]
+    Tensor3d,
+    #[token("conv3d")]
+    Conv3d,
+    #[token("project_3d")]
+    Project3d,
+    #[token("logic_gate")]
+    LogicGate,
+    #[token("fft_magnitude")]
+    FftMagnitude,
+    #[token("circuit_solve")]
+    CircuitSolve,
     // Data Types
     #[token("f16")]
     F16,
@@ -55,8 +114,7 @@ pub enum Token {
     Bf16,
     #[token("f32")]
     F32,
-
-    // Compound Comparison & Logical Operators (Must precede single-char tokens!)
+    // Compound Comparison & Logical Operators
     #[token("==")]
     EqEq,
     #[token("!=")]
@@ -69,8 +127,9 @@ pub enum Token {
     AndAnd,
     #[token("||")]
     OrOr,
-
     // Single-Char Operators & Delimiters
+    #[token(".")]
+    Dot,
     #[token("@")]
     MatMul,
     #[token("=")]
@@ -103,14 +162,11 @@ pub enum Token {
     RBracket,
     #[token(",")]
     Comma,
-
     // Literals & Identifiers
     #[regex(r#""[^"]*""#, |lex| lex.slice().trim_matches('"').to_string())]
     StringLit(String),
-
     #[regex(r"[a-zA-Z_][a-zA-Z0-9_]*", |lex| lex.slice().to_string())]
     Ident(String),
-
     #[regex(r"[0-9]+(\.[0-9]+)?", |lex| lex.slice().parse::<f64>().ok())]
     Number(f64),
 }

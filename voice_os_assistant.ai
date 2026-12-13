@@ -1,0 +1,22 @@
+// OMNI v2.5.0 Offline Voice-Controlled OS & Database Assistant
+model VoiceOSAssistant {
+    // 1. Capture Voice Command
+    spoken_cmd = listen_mic(3)
+
+    // 2. Gather Live OS System Metrics & Query PostgreSQL Safely
+    os_kernel = shell("uname -sr")
+    disk_free = shell("df -h / | tail -1 | awk '{print $4}'")
+    db_status = sql_query("postgres://localhost:5432/telemetry", "SELECT count(*) FROM system_events")
+
+    // 3. Formal Safety Verification
+    rule SafeAssistantExecution(os_kernel) {
+        require len(os_kernel) > 3
+    }
+
+    // 4. Constrained AI Response + Spoken Voice Output
+    reply = llm_constrained(
+        "User asked: {spoken_cmd}. System {os_kernel} has {disk_free} free disk. Select response.",
+        "SYSTEM_HEALTHY_AND_READY | DISK_WARNING | CHECK_DATABASE"
+    )
+    speak("Assistant report: {reply}. Free storage is {disk_free}.")
+}

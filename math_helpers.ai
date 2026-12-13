@@ -1,0 +1,5 @@
+fn score_node(telemetry_vec, w_mat) {
+    out = relu(telemetry_vec @ w_mat)
+    conf = infer(softmax(out))
+    return conf
+}

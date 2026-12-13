@@ -1,0 +1,40 @@
+// OMNI v2.1.0: Data-Oriented Structs, Dot Notation & Parameterized Functions
+struct GridNode {
+    weights: tensor<f32, [6, 4]>
+    min_threshold: f32
+}
+
+// Reusable Function with Real Parameters & Return Value!
+fn evaluate_node(sensor_input, node) {
+    logits = relu(sensor_input @ node.weights)
+    probs = softmax(logits)
+    score = infer(probs)
+    return score
+}
+
+model RegionalPowerSystem {
+    w_north: tensor<f32, [6, 4]>
+    w_south: tensor<f32, [6, 4]>
+    telemetry: tensor<f32, [1, 6]>
+
+    load(telemetry, "grid_telemetry.csv")
+    load(w_north, "grid_w1.omni")
+
+    // Instantiate two independent struct objects!
+    north_grid = GridNode { weights: w_north, min_threshold: 0.25 }
+    south_grid = GridNode { weights: w_south, min_threshold: 0.20 }
+
+    // Pass structs & tensors into reusable function and capture return values!
+    north_conf = evaluate_node(telemetry, north_grid)
+    south_conf = evaluate_node(telemetry, south_grid)
+
+    rule RegionalSafetyCheck(north_conf, south_conf) {
+        require north_conf > north_grid.min_threshold
+        require south_conf > south_grid.min_threshold
+    }
+
+    action = llm_constrained(
+        "North confidence is {north_conf}, South confidence is {south_conf}. Select action.",
+        "BALANCE_LOAD | ISOLATE_SOUTH | NORMAL_OPERATION"
+    )
+}

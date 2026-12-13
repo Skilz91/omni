@@ -1,0 +1,34 @@
+// OMNI v2.6.0: Electrical & Computer Engineering Showcase (BMS + Digital Logic Verifier)
+model SmartBatteryAndLogicController {
+    // 1. Electrical Engineering: DC Bus Circuit & Power Dissipation Solver (48V Pack, 6 Ohm Load)
+    circuit_metrics = circuit_solve(48.0, 6.0)
+    bus_current = circuit_metrics[0]
+    power_watts = circuit_metrics[1]
+
+    // 2. Electrical Engineering DSP: 6-Sample Inverter Waveform -> FFT Harmonic Spectrum
+    inverter_waveform: tensor<f32, [1, 6]>
+    load(inverter_waveform, "grid_telemetry.csv")
+    harmonic_spectrum = fft_magnitude(inverter_waveform)
+    peak_harmonic = infer(softmax(harmonic_spectrum))
+
+    // 3. Computer Engineering: Hardware Digital Logic Gate Verification (Safety Interlock)
+    sensor_a_ok = 1.0
+    sensor_b_fault = 0.0
+    interlock_valid = logic_gate("XOR", sensor_a_ok, sensor_b_fault)
+    overcurrent_trip = logic_gate("NAND", sensor_a_ok, interlock_valid)
+
+    // 4. PID Voltage Regulation & Formal Hardware Safety Guardrails
+    pwm_duty = pid(48.0, 47.4, 0.6, 0.05, 0.1)
+
+    rule HardwareSafetyEnvelope(bus_current, power_watts) {
+        require bus_current <= 15.0 && power_watts < 500.0
+        require interlock_valid == 1.0
+    }
+
+    // 5. Microcontroller UART Dispatch + Constrained Hardware Action
+    serial_send("/dev/ttyACM0", "SET_PWM_DUTY")
+    status = llm_constrained(
+        "Bus current {bus_current}A, power {power_watts}W, interlock {interlock_valid}. Select hardware state.",
+        "ENERGIZE_BUS | THROTTLE_CURRENT | OPEN_CONTACTOR"
+    )
+}
