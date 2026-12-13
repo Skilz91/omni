@@ -1,0 +1,18 @@
+// OMNI v1.4.0: Multi-Core Parallel Tensor Benchmark (256x256 Matrices)
+model ParallelBenchmark {
+    W1: tensor<f32, [256, 256]>
+    W2: tensor<f32, [256, 64]>
+    x: tensor<f32, [32, 256]>
+    target: tensor<f32, [32, 64]>
+
+    epoch 15 {
+        hidden = x @ W1
+        act = relu(hidden)
+        out = act @ W2
+        loss = mse(out, target)
+        g2 = grad(loss, W2)
+        g1 = grad(loss, W1)
+        train(W2, g2, 0.00001)
+        train(W1, g1, 0.00001)
+    }
+}

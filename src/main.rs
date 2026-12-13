@@ -1,21 +1,32 @@
+mod gpu;
+mod ast;
 mod codegen;
 mod engine;
 mod lexer;
 mod parser;
+mod server;
 
 use lexer::Token;
 use logos::Logos;
+use parser::Parser;
 use std::env;
 use std::fs;
 
 fn main() {
     let args: Vec<String> = env::args().collect();
 
-    if args.len() < 3 || (args[1] != "run" && args[1] != "build") {
-        eprintln!("OMNI Unified AI Programming Language v1.0.0");
+    if args.len() >= 2 && args[1] == "repl" {
+        engine::start_repl();
+        return;
+    }
+
+    if args.len() < 3 || (args[1] != "run" && args[1] != "build" && args[1] != "serve") {
+        eprintln!("OMNI Industrial AI Compiler v2.0.0");
         eprintln!("Usage:");
-        eprintln!("  omni run <file.ai>     Run an OMNI program directly");
+        eprintln!("  omni repl              Start interactive AST AI shell");
+        eprintln!("  omni run <file.ai>     Compile & execute an OMNI program");
         eprintln!("  omni build <file.ai>   Compile an OMNI program into a standalone native binary");
+        eprintln!("  omni serve <file.ai>   Launch a production REST API server on port 8080");
         return;
     }
 
@@ -24,7 +35,7 @@ fn main() {
     let source = fs::read_to_string(filename)
         .unwrap_or_else(|_| panic!("Error: Could not read OMNI file '{}'", filename));
 
-    println!("=== OMNI UNIFIED AI COMPILER v1.0.0 ===");
+    println!("=== OMNI INDUSTRIAL AI COMPILER v2.0.0 ===");
     println!("Target File: {}\n", filename);
 
     let mut lexer = Token::lexer(&source);
@@ -40,9 +51,22 @@ fn main() {
         }
     }
 
-    // Static Compile-Time Verification (Runs for both 'run' and 'build')
-    if let Err(err) = parser::verify_program(&tokens) {
-        eprintln!("\n[BUILD FAILED] {}", err);
+    let mut parser = Parser::new(&tokens);
+    let ast = match parser.parse_program() {
+        Ok(tree) => tree,
+        Err(err) => {
+            eprintln!("\n[SYNTAX ERROR] {}", err);
+            return;
+        }
+    };
+
+    if let Err(err) = parser::verify_ast(&ast) {
+        eprintln!("\n[TYPE/SHAPE ERROR] {}", err);
+        return;
+    }
+
+    if mode == "serve" {
+        server::start_api_server(filename, &ast, 8080);
         return;
     }
 
@@ -53,10 +77,11 @@ fn main() {
         return;
     }
 
-    if let Err(err) = engine::run_program(&tokens) {
+    let mut interpreter = engine::Interpreter::new();
+    if let Err(err) = interpreter.eval_program(&ast) {
         eprintln!("\n[RUNTIME HALTED] {}", err);
         return;
     }
 
-    println!("\n[COMPLETE] '{}' executed cleanly with zero Python!", filename);
+    println!("\n[COMPLETE] '{}' executed cleanly via OMNI AST Engine!", filename);
 }

@@ -1,0 +1,20 @@
+// OMNI v1.3.0: Instant Inference Using Pre-Trained Saved Brains
+model FastGridPredictor {
+    W1: tensor<f32, [6, 4]>
+    W2: tensor<f32, [4, 4]>
+    telemetry: tensor<f32, [1, 6]>
+
+    load(telemetry, "grid_telemetry.csv")
+    load(W1, "grid_w1.omni")
+    load(W2, "grid_w2.omni")
+
+    layer_one = telemetry @ W1
+    activated = relu(layer_one)
+    logits = activated @ W2
+    probs = softmax(logits)
+    confidence = infer(probs)
+
+    rule SafetyCheck(confidence) {
+        require confidence > 0.30
+    }
+}

@@ -1,22 +1,27 @@
-// OMNI v1.0 Real-World Showcase: Autonomous Neuro-Symbolic Grid Risk Agent
-fn TrainRiskModel() {
-    epoch 10 {
+// OMNI v1.2: True Multi-Layer Backpropagation + Persistence + Neuro-Symbolic LLM
+fn TrainMultiLayerModel() {
+    epoch 12 {
         hidden = telemetry @ W1
-        loss = mse(hidden, target)
-        grads = grad(loss, W1)
-        train(W1, grads, 0.12)
+        activated = relu(hidden)
+        out = activated @ W2
+
+        loss = mse(out, target)
+        g2 = grad(loss, W2)
+        g1 = grad(loss, W1)
+
+        train(W2, g2, 0.15)
+        train(W1, g1, 0.15)
     }
-    save(W1, "grid_model.omni")
+    save(W1, "grid_w1.omni")
+    save(W2, "grid_w2.omni")
 }
 
 fn EvaluateAndDecide() {
-    features = relu(hidden)
-    risk_logits = features @ W2
-    risk_probs = softmax(risk_logits)
+    risk_probs = softmax(out)
     confidence = infer(risk_probs)
 
     rule CriticalSafetyGuard(confidence) {
-        require confidence > 0.20
+        require confidence > 0.30
     }
 
     action = llm("Grid loss is {loss} and confidence is {confidence}. Recommend one brief action.")
@@ -30,6 +35,6 @@ model AutonomousGridAgent {
     target: tensor<f32, [1, 4]>
 
     load(telemetry, "grid_telemetry.csv")
-    call TrainRiskModel()
+    call TrainMultiLayerModel()
     call EvaluateAndDecide()
 }
