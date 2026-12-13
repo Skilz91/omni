@@ -1,0 +1,12 @@
+// First official OMNI program
+rule SafeOutput(score) {
+    require score > 0.90
+}
+
+model Predictor {
+    W: tensor<f32, [128, 64]>
+    x: tensor<f32, [1, 128]>
+    out = x @ W
+    answer = llm("Summarize the tensor result")
+    return answer
+}

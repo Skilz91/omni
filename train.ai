@@ -1,0 +1,20 @@
+// OMNI v0.5: Multi-Epoch Neural Network Training + Logic + LLM
+rule SafeTraining(score) {
+    require score > 0.90
+}
+
+model NeuralLearner {
+    W: tensor<f32, [128, 64]>
+    x: tensor<f32, [1, 128]>
+    target: tensor<f32, [1, 64]>
+
+    epoch 10 {
+        out = x @ W
+        loss = mse(out, target)
+        grads = grad(loss, W)
+        train(W, grads, 0.05)
+    }
+
+    summary = llm("Report final training convergence")
+    return summary
+}

@@ -1,0 +1,35 @@
+// OMNI v0.9: Multi-Layer Deep Neural Network + Reusable AI Functions
+fn TrainLayer() {
+    epoch 6 {
+        hidden = x @ W1
+        loss = mse(hidden, target)
+        grads = grad(loss, W1)
+        train(W1, grads, 0.08)
+    }
+    save(W1, "layer1_weights.omni")
+}
+
+fn SafetyAndReasoning() {
+    activated = relu(hidden)
+    layer2 = activated @ W2
+    probs = softmax(layer2)
+    confidence = infer(probs)
+
+    rule GuardRail(confidence) {
+        require confidence > 0.15
+    }
+
+    report = llm("Confirm multi-layer AI pipeline passed")
+    return report
+}
+
+model DeepOmniSystem {
+    W1: tensor<f32, [8, 4]>
+    W2: tensor<f32, [4, 4]>
+    x: tensor<f32, [1, 8]>
+    target: tensor<f32, [1, 4]>
+
+    load(x, "sensor_data.csv")
+    call TrainLayer()
+    call SafetyAndReasoning()
+}

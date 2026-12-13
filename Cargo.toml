@@ -1,0 +1,8 @@
+[package]
+name = "omni"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]
+logos = "0.14"
+ureq = "2.10"
