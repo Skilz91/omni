@@ -76,16 +76,17 @@ fn call_native_llm(prompt: &str) -> String {
             }
             "LLM responded.".to_string()
         }
-        Err(_) => "[Offline Mode] Multi-layer AI pipeline & custom functions executed cleanly.".to_string(),
+        Err(_) => "[Offline Mode] Start Ollama ('ollama serve') for live LLM output.".to_string(),
     }
 }
 
 pub fn run_program(tokens: &[Token]) -> Result<(), String> {
-    println!("\n=== EXECUTING OMNI v0.9 MODULAR DEEP AI ENGINE ===\n");
+    println!("\n=== EXECUTING OMNI v1.1 UNIFIED RUNTIME ENGINE ===\n");
     let mut memory: HashMap<String, TensorData> = HashMap::new();
     let mut scalars: HashMap<String, f64> = HashMap::new();
     let mut functions: HashMap<String, usize> = HashMap::new();
-    let mut call_stack: Vec<usize> = Vec::new();
+    let mut call_stack: Vec<(usize, usize)> = Vec::new(); // (return_idx, entry_brace_depth)
+    let mut brace_depth: usize = 0;
 
     let mut last_input_name = String::new();
     let mut last_pred_name = String::new();
@@ -96,7 +97,6 @@ pub fn run_program(tokens: &[Token]) -> Result<(), String> {
     let mut loop_remaining: usize = 0;
     let mut current_epoch: usize = 0;
 
-    // Pre-scan and register all custom AI functions: fn name() { ... }
     let mut scan = 0;
     while scan + 4 < tokens.len() {
         if tokens[scan] == Token::Fn {
@@ -113,7 +113,6 @@ pub fn run_program(tokens: &[Token]) -> Result<(), String> {
     let mut i = 0;
     while i < tokens.len() {
         match &tokens[i] {
-            // Skip function definitions during top-level scan (they run when called!)
             Token::Fn if i + 4 < tokens.len() && tokens[i + 4] == Token::LBrace => {
                 let mut depth = 1;
                 i += 5;
@@ -125,18 +124,21 @@ pub fn run_program(tokens: &[Token]) -> Result<(), String> {
                 continue;
             }
 
-            // Execute Custom Function Call: call name()
             Token::Call if i + 3 < tokens.len() => {
                 let fn_name = match &tokens[i + 1] { Token::Ident(s) => s.clone(), _ => String::new() };
                 let target_idx = *functions.get(&fn_name)
                     .ok_or_else(|| format!("Runtime Error: Unknown OMNI function '{}'", fn_name))?;
                 println!("\n>>> Calling AI Function '{}()' <<<", fn_name);
-                call_stack.push(i + 4);
+                call_stack.push((i + 4, brace_depth));
+                brace_depth += 1;
                 i = target_idx;
                 continue;
             }
 
-            // Symbolic Logic Rule
+            Token::LBrace => {
+                brace_depth += 1;
+            }
+
             Token::Require if i + 3 < tokens.len() => {
                 let var_name = match &tokens[i + 1] { Token::Ident(s) => s, _ => "score" };
                 let threshold = match tokens[i + 3] { Token::Number(n) => n, _ => 0.0 };
@@ -150,7 +152,6 @@ pub fn run_program(tokens: &[Token]) -> Result<(), String> {
                 continue;
             }
 
-            // Tensor Allocation
             Token::Ident(name) if i + 10 < tokens.len() && tokens[i + 1] == Token::Colon && tokens[i + 2] == Token::Tensor => {
                 let rows = match tokens[i + 7] { Token::Number(n) => n as usize, _ => 1 };
                 let cols = match tokens[i + 9] { Token::Number(n) => n as usize, _ => 1 };
@@ -161,7 +162,6 @@ pub fn run_program(tokens: &[Token]) -> Result<(), String> {
                 continue;
             }
 
-            // Load Dataset
             Token::Load if i + 5 < tokens.len() => {
                 let tensor_name = match &tokens[i + 2] { Token::Ident(s) => s.clone(), _ => String::new() };
                 let raw_path = match &tokens[i + 4] { Token::StringLit(s) => s.trim_matches('"'), _ => "" };
@@ -183,7 +183,6 @@ pub fn run_program(tokens: &[Token]) -> Result<(), String> {
                 continue;
             }
 
-            // Save Trained Weights
             Token::Save if i + 5 < tokens.len() => {
                 let tensor_name = match &tokens[i + 2] { Token::Ident(s) => s.clone(), _ => String::new() };
                 let raw_path = match &tokens[i + 4] { Token::StringLit(s) => s.trim_matches('"'), _ => "" };
@@ -198,18 +197,17 @@ pub fn run_program(tokens: &[Token]) -> Result<(), String> {
                 continue;
             }
 
-            // Epoch Loop Start
             Token::Epoch if i + 2 < tokens.len() && tokens[i + 2] == Token::LBrace => {
                 let count = match tokens[i + 1] { Token::Number(n) => n as usize, _ => 1 };
                 println!("\n--- Starting Native Training Loop ({} Epochs) ---", count);
                 loop_remaining = count;
                 current_epoch = 1;
+                brace_depth += 1;
                 loop_start_idx = Some(i + 3);
                 i += 3;
                 continue;
             }
 
-            // End of Block '}' (Handles Epoch Loops OR Function Returns)
             Token::RBrace => {
                 if loop_start_idx.is_some() {
                     if loop_remaining > 1 {
@@ -220,16 +218,21 @@ pub fn run_program(tokens: &[Token]) -> Result<(), String> {
                     } else {
                         println!("--- Training Loop Complete ---\n");
                         loop_start_idx = None;
+                        brace_depth = brace_depth.saturating_sub(1);
                         i += 1;
                         continue;
                     }
-                } else if let Some(return_idx) = call_stack.pop() {
-                    i = return_idx;
-                    continue;
+                }
+                brace_depth = brace_depth.saturating_sub(1);
+                if let Some(&(return_idx, entry_depth)) = call_stack.last() {
+                    if brace_depth == entry_depth {
+                        call_stack.pop();
+                        i = return_idx;
+                        continue;
+                    }
                 }
             }
 
-            // Matrix Multiplication
             Token::Ident(target) if i + 4 < tokens.len() && tokens[i + 1] == Token::Assign && tokens[i + 3] == Token::MatMul => {
                 let left_name = match &tokens[i + 2] { Token::Ident(s) => s.clone(), _ => String::new() };
                 let right_name = match &tokens[i + 4] { Token::Ident(s) => s.clone(), _ => String::new() };
@@ -244,35 +247,21 @@ pub fn run_program(tokens: &[Token]) -> Result<(), String> {
                 continue;
             }
 
-            // Neural Activations
             Token::Ident(target) if i + 5 < tokens.len() && tokens[i + 1] == Token::Assign && (tokens[i + 2] == Token::Relu || tokens[i + 2] == Token::Softmax) => {
-                let is_nested = i + 8 < tokens.len() && (tokens[i + 4] == Token::Relu || tokens[i + 4] == Token::Softmax);
-                let src_name = if is_nested {
-                    match &tokens[i + 6] { Token::Ident(s) => s.clone(), _ => String::new() }
-                } else {
-                    match &tokens[i + 4] { Token::Ident(s) => s.clone(), _ => String::new() }
-                };
-
-                let base = memory.get(&src_name).unwrap().clone();
-                let intermediate = if is_nested {
-                    if tokens[i + 4] == Token::Relu { base.relu() } else { base.softmax() }
-                } else {
-                    base
-                };
-
+                let src_name = match &tokens[i + 4] { Token::Ident(s) => s.clone(), _ => String::new() };
+                let src = memory.get(&src_name).unwrap();
                 let activated = if tokens[i + 2] == Token::Relu {
-                    println!("[NEURAL] Applied ReLU activation '{}' = relu(...)", target);
-                    intermediate.relu()
+                    println!("[NEURAL] Applied ReLU activation '{}' = relu({})", target, src_name);
+                    src.relu()
                 } else {
-                    println!("[NEURAL] Applied Softmax distribution '{}' = softmax(...)", target);
-                    intermediate.softmax()
+                    println!("[NEURAL] Applied Softmax distribution '{}' = softmax({})", target, src_name);
+                    src.softmax()
                 };
                 memory.insert(target.clone(), activated);
-                i += if is_nested { 9 } else { 6 };
+                i += 6;
                 continue;
             }
 
-            // Probabilistic Inference
             Token::Ident(target) if i + 5 < tokens.len() && tokens[i + 1] == Token::Assign && tokens[i + 2] == Token::Infer => {
                 let dist_name = match &tokens[i + 4] { Token::Ident(s) => s.clone(), _ => String::new() };
                 let dist = memory.get(&dist_name).unwrap();
@@ -285,11 +274,11 @@ pub fn run_program(tokens: &[Token]) -> Result<(), String> {
                 continue;
             }
 
-            // Loss Calculation
             Token::Ident(loss_var) if i + 7 < tokens.len() && tokens[i + 1] == Token::Assign && tokens[i + 2] == Token::Mse => {
                 let pred_name = match &tokens[i + 4] { Token::Ident(s) => s.clone(), _ => String::new() };
                 let targ_name = match &tokens[i + 6] { Token::Ident(s) => s.clone(), _ => String::new() };
                 latest_loss = memory.get(&pred_name).unwrap().mse(memory.get(&targ_name).unwrap());
+                scalars.insert(loss_var.clone(), latest_loss);
                 if loop_start_idx.is_some() {
                     print!("[Epoch {:>2}] Loss: {:.6} | ", current_epoch, latest_loss);
                 } else {
@@ -300,7 +289,6 @@ pub fn run_program(tokens: &[Token]) -> Result<(), String> {
                 continue;
             }
 
-            // Native Autodiff
             Token::Ident(grad_var) if i + 7 < tokens.len() && tokens[i + 1] == Token::Assign && tokens[i + 2] == Token::Grad => {
                 let weight_name = match &tokens[i + 6] { Token::Ident(s) => s.clone(), _ => String::new() };
                 let x = memory.get(&last_input_name).unwrap();
@@ -321,7 +309,6 @@ pub fn run_program(tokens: &[Token]) -> Result<(), String> {
                 continue;
             }
 
-            // Optimizer Step
             Token::Train if i + 7 < tokens.len() => {
                 let weight_name = match &tokens[i + 2] { Token::Ident(s) => s.clone(), _ => String::new() };
                 let grad_name = match &tokens[i + 4] { Token::Ident(s) => s.clone(), _ => String::new() };
@@ -339,14 +326,17 @@ pub fn run_program(tokens: &[Token]) -> Result<(), String> {
                 continue;
             }
 
-            // Live Native LLM Inference Node
             Token::Llm if i + 2 < tokens.len() => {
-                let prompt = match &tokens[i + 2] { Token::StringLit(s) => s, _ => "\"\"" };
-                let contextual_prompt = format!("{} (Loss: {:.4}). Keep answer under 20 words.", prompt, latest_loss);
-                println!("[LLM ENGINE] Sending unified AI context to LLM...");
-                let response = call_native_llm(&contextual_prompt);
+                let raw_prompt = match &tokens[i + 2] { Token::StringLit(s) => s.trim_matches('"'), _ => "" };
+                let mut interpolated = raw_prompt.to_string();
+                for (k, v) in &scalars {
+                    interpolated = interpolated.replace(&format!("{{{}}}", k), &format!("{:.4}", v));
+                }
+                let final_prompt = format!("{} Keep response under 20 words.", interpolated);
+                println!("[LLM ENGINE] Prompting Qwen 2.5 with: \"{}\"", interpolated);
+                let response = call_native_llm(&final_prompt);
                 println!("[LLM OUTPUT] {}", response);
-                i += 3;
+                i += 4;
                 continue;
             }
 
