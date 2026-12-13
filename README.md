@@ -1,17 +1,10 @@
-# OMNI Unified AI Programming Language (v1.0.0)
+# OMNI Industrial AI Programming Language (v2.7.0)
 
-OMNI is a standalone, pure-Rust AI programming language designed to replace Python and fragmented AI toolchains by unifying all four paradigms of AI into a single syntax and compiler:
+OMNI is a standalone, pure-Rust, zero-Python programming language unifying Deep Learning, Generative LLMs, Probabilistic Inference, Symbolic Logic, Robotics, Computer Vision, 3D Spatial AI, Databases, Electrical/Computer Engineering, and Full-Stack Web/Enterprise Bridges into a single industrial AST compiler.
 
-1. **Connectionist Deep Learning:** First-class `tensor<dtype, [rows, cols]>`, compile-time shape verification, `@` matrix multiplication, `relu`, `softmax`, `mse`, `grad`, `train`, and `epoch` loops.
-2. **Generative LLMs:** Native `llm("...")` inference nodes with real-time neural context injection.
-3. **Probabilistic Reasoning:** Native `infer(dist)` state and confidence deduction.
-4. **Symbolic Logic:** Compile-time and runtime safety guardrails (`rule` / `require`).
-
-## Quick Start
-```bash
-# Run an OMNI program directly
-omni run deep_omni.ai
-
-# Compile an OMNI program into a standalone native executable
-omni build deep_omni.ai
-./deep_omni
+## Core Capabilities
+- **GPU & Multi-Core Deep Learning (`wgpu` Vulkan/WGSL + `rayon`):** `tensor`, `tensor3d`, `@`, `relu`, `softmax`, `mse`, chain-rule `grad`, `train`, `epoch`.
+- **Formal Grammar-Constrained LLMs:** `llm` and `llm_constrained` with live variable interpolation and formal output locks.
+- **Robotics, Vision, Video & Engineering:** `capture_frame`, `load_image`, `conv2d`, `conv3d`, `project_3d`, `pid`, `serial_send`, `logic_gate`, `fft_magnitude`, `circuit_solve`, `speak`, `listen_mic`.
+- **Databases & OS Automation:** `sql_query` (PostgreSQL & SQL Server), `mongo_exec` (MongoDB), sandboxed `shell`, `http_get`.
+- **General-Purpose & Enterprise Bridges:** `struct`, `fn`, `List`, `Map`, `for`, `while`, `try/catch`, `import`, `omni new`, `omni repl`, `omni serve`, `omni web`, `omni build`, plus ready-to-use `bridges/` for **C# / ASP.NET Core**, **Java**, **PHP**, **C++**, and **Next.js / TypeScript**.
