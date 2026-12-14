@@ -3,53 +3,392 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OMNI v2.9.0 — Complete AI Language & Standard Library</title>
+  <title>ω OMNI v2.9.0 — The Truly AI-Native Programming Language</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
-    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #0f172a; --border: #e2e8f0; --code-bg: #f1f5f9; }
-    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 0; line-height: 1.6; }
-    header { background: #ffffff; border-bottom: 1px solid var(--border); padding: 28px 20px; text-align: center; }
-    header h1 { margin: 0; font-size: 2rem; color: var(--accent); }
-    header p { color: var(--muted); max-width: 760px; margin: 8px auto 18px; }
-    .toolbar { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; max-width: 780px; margin: 0 auto; }
-    input[type="search"] { flex: 1; min-width: 260px; padding: 12px 16px; border-radius: 8px; border: 1px solid #cbd5e1; background: var(--code-bg); color: var(--text); font-size: 15px; }
-    button { padding: 12px 18px; border-radius: 8px; border: none; background: #0f172a; color: #ffffff; font-weight: 700; cursor: pointer; font-size: 14px; }
-    main { max-width: 960px; margin: 32px auto; padding: 0 20px 60px; }
-    .category { margin-bottom: 36px; }
-    .category h2 { border-bottom: 2px solid var(--border); padding-bottom: 8px; color: #0f172a; font-size: 1.35rem; }
-    .fn-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; margin-bottom: 16px; }
-    .fn-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .fn-sig { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.05rem; color: #047857; font-weight: 700; }
-    .badge { background: #f1f5f9; color: #0369a1; border: 1px solid #cbd5e1; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
-    .fn-desc { color: #334155; margin: 8px 0 12px; font-size: 0.95rem; }
-    pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 0; position: relative; }
-    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9rem; color: #0f172a; }
-    .copy-btn { position: absolute; top: 8px; right: 8px; background: #e2e8f0; color: #0f172a; padding: 4px 10px; font-size: 12px; border-radius: 6px; }
+    :root {
+      --cream: #f6f2e9;
+      --cream-card: #fbf8f1;
+      --charcoal: #232833;
+      --nav-bg: #1c2026;
+      --terracotta: #d96638;
+      --muted: #525866;
+      --border: #232833;
+      --code-bg: #efe9dc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      margin: 0;
+      padding: 0;
+      line-height: 1.55;
+    }
+    /* Top Charcoal Navigation Bar */
+    .topbar {
+      background: var(--nav-bg);
+      color: #f6f2e9;
+      padding: 14px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #f6f2e9;
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+    .brand-icon {
+      background: var(--terracotta);
+      color: #ffffff;
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .nav-right a {
+      color: #e5e7eb;
+      text-decoration: none;
+    }
+    .nav-right a:hover { color: var(--terracotta); }
+    .nav-btn {
+      background: transparent;
+      color: #f6f2e9;
+      border: 1.5px solid #4b5563;
+      padding: 7px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .nav-btn:hover {
+      border-color: var(--terracotta);
+      color: var(--terracotta);
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 980px;
+      margin: 54px auto 42px;
+      padding: 0 24px;
+      text-align: center;
+    }
+    .eyebrow {
+      color: var(--terracotta);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .eyebrow::before {
+      content: "•";
+      font-size: 1.1rem;
+    }
+    .hero h1 {
+      font-family: "Fredoka", "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(2.1rem, 4.8vw, 3.35rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      line-height: 1.12;
+      margin: 0 0 28px;
+      color: var(--charcoal);
+    }
+    .hero h1 span {
+      color: var(--terracotta);
+    }
+
+    /* Search & PDF Toolbar */
+    .search-box {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+      background: var(--cream-card);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 8px;
+      box-shadow: 4px 4px 0px var(--border);
+    }
+    .search-box input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 10px 14px;
+      font-size: 0.95rem;
+      color: var(--charcoal);
+      font-family: inherit;
+      outline: none;
+    }
+    .btn-terracotta {
+      background: var(--terracotta);
+      color: #ffffff;
+      border: 2px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-terracotta:hover { opacity: 0.92; }
+
+    /* Split Two-Column Showcase Bento Card (Matching Screenshot) */
+    .showcase-wrap {
+      max-width: 980px;
+      margin: 0 auto 44px;
+      padding: 0 24px;
+    }
+    .bento-split {
+      background: var(--cream-card);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      overflow: hidden;
+    }
+    .bento-left {
+      padding: 36px 32px;
+      border-right: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .bento-left h2 {
+      font-family: "Fredoka", sans-serif;
+      font-size: 1.85rem;
+      text-transform: uppercase;
+      margin: 0 0 6px;
+      color: var(--charcoal);
+      line-height: 1.15;
+    }
+    .bento-subtitle {
+      color: var(--terracotta);
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin: 0 0 14px;
+    }
+    .bento-left p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin: 0;
+    }
+    .bento-right {
+      padding: 28px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      align-items: center;
+      background: var(--cream);
+    }
+    .mini-tile {
+      background: var(--cream-card);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 10px;
+      text-align: center;
+      box-shadow: 3px 3px 0px var(--border);
+    }
+    .mini-tile-icon {
+      font-size: 1.65rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .mini-tile-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+    }
+
+    /* Main Library Sections */
+    main {
+      max-width: 980px;
+      margin: 0 auto 80px;
+      padding: 0 24px;
+    }
+    .category { margin-top: 48px; }
+    .category-title {
+      font-family: "Fredoka", sans-serif;
+      font-size: 1.45rem;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      margin: 0 0 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .category-title span {
+      color: var(--terracotta);
+    }
+    .fn-card {
+      background: var(--cream-card);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 3px 3px 0px var(--border);
+    }
+    .fn-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .fn-sig {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--charcoal);
+    }
+    .badge {
+      background: var(--cream);
+      border: 1.5px solid var(--border);
+      color: var(--terracotta);
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .fn-desc {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin: 10px 0 14px;
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      margin: 0;
+      position: relative;
+    }
+    code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.86rem;
+      color: var(--charcoal);
+    }
+    .copy-btn {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      background: var(--cream-card);
+      border: 1.5px solid var(--border);
+      color: var(--charcoal);
+      padding: 4px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .copy-btn:hover {
+      background: var(--terracotta);
+      color: #ffffff;
+    }
+    footer {
+      background: var(--nav-bg);
+      color: #d1d5db;
+      text-align: center;
+      padding: 28px 24px;
+      font-size: 0.88rem;
+    }
+    @media (max-width: 768px) {
+      .bento-split { grid-template-columns: 1fr; }
+      .bento-left { border-right: none; border-bottom: 2px solid var(--border); }
+    }
     @media print {
-      body { background: #ffffff; color: #0f172a; }
-      header { background: #ffffff; border-bottom: 2px solid #cbd5e1; }
-      header h1, .category h2 { color: #0369a1; }
-      .toolbar, .copy-btn { display: none !important; }
-      .fn-card { background: #f8fafc; border: 1px solid #cbd5e1; break-inside: avoid; }
-      pre { background: #f1f5f9; border: 1px solid #cbd5e1; }
-      code { color: #0f172a; }
-      .fn-sig { color: #047857; }
+      .topbar, .search-box, .copy-btn { display: none !important; }
+      body { background: #ffffff; }
+      .fn-card, .bento-split, .mini-tile { box-shadow: none; break-inside: avoid; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <h1>OMNI v2.9.0 — Official Language Reference &amp; AI Library</h1>
-    <p>Complete educational &amp; engineering manual covering Deep Learning, LLMs, Reinforcement Learning, Knowledge Graphs, A* Search, Computer Vision, Robotics, Databases &amp; Web APIs.</p>
-    <div class="toolbar">
-      <input type="search" id="searchBox" placeholder="Search functions (e.g., tensor, rl_update, kg_query, astar_path, llm_constrained, conv3d)..." oninput="filterDocs()" />
-      <button onclick="window.print()">Download / Save as PDF</button>
+  <div class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-icon">ω</span>
+      <span>Omni</span>
+    </a>
+    <div class="nav-right">
+      <a href="#architecture">How Does It Work?</a>
+      <a href="#docsContainer">Standard Library</a>
+      <a href="https://github.com" target="_blank">GitHub</a>
+      <button class="nav-btn" onclick="window.print()">Download PDF</button>
     </div>
-  </header>
+  </div>
+
+  <section class="hero">
+    <div class="eyebrow">INTRODUCING OMNI v2.9.0</div>
+    <h1>THE TRULY AI-NATIVE LANGUAGE <span>FOR ZERO-PYTHON SYSTEMS</span></h1>
+
+    <div class="search-box">
+      <input type="search" id="searchBox" placeholder="Search functions (e.g., tensor, llm_constrained, explain_weights, conv3d, sql_query)..." oninput="filterDocs()" />
+      <button class="btn-terracotta" onclick="window.print()">Save as PDF</button>
+    </div>
+  </section>
+
+  <section class="showcase-wrap" id="architecture">
+    <div class="bento-split">
+      <div class="bento-left">
+        <h2>ALL THE AI PARADIGMS</h2>
+        <div class="bento-subtitle">None of the Python lock-in</div>
+        <p>Deep Learning, Constrained LLMs, Vision, Robotics, Quantum/XAI, and SQL. Omni compiles directly to native Rust &amp; Vulkan GPU shaders in one unified syntax.</p>
+      </div>
+      <div class="bento-right">
+        <div class="mini-tile">
+          <span class="mini-tile-icon">⚡</span>
+          <span class="mini-tile-label">VULKAN GPU</span>
+        </div>
+        <div class="mini-tile">
+          <span class="mini-tile-icon">🛡️</span>
+          <span class="mini-tile-label">FORMAL RULES</span>
+        </div>
+        <div class="mini-tile">
+          <span class="mini-tile-icon">🤖</span>
+          <span class="mini-tile-label">ROBOTICS &amp; 3D</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <main id="docsContainer"></main>
+
+  <footer>
+    ω OMNI v2.9.0 Industrial AI Programming Language · Pure Rust, Vulkan GPU &amp; Zero Python
+  </footer>
+
   <script>
     const DOCS = [
       {
-        category: "1. Core Language, Structs, Control Flow & Modules",
+        num: "01",
+        category: "Core Language, Structs & Control Flow",
         items: [
           { sig: "model Name { ... } / struct Name { ... }", tag: "Architecture", desc: "Defines executable AI model containers and data-oriented structs (accessed via obj.field).", code: "struct Node { W: tensor<f32, [6, 4]>, limit: f32 }\nn = Node { W: w1, limit: 0.30 }" },
           { sig: "fn name(p1, p2) { ... return val }", tag: "Functions", desc: "Defines reusable parameterized functions with local scope and return values.", code: "fn predict(x, W) {\n    return infer(softmax(relu(x @ W)))\n}" },
@@ -57,21 +396,24 @@
         ]
       },
       {
-        category: "2. Machine Learning, Deep Learning & GPU Compute",
+        num: "02",
+        category: "Machine Learning, Deep Learning & GPU Compute",
         items: [
           { sig: "W: tensor<f32, [rows, cols]> / x @ W", tag: "GPU/CPU Tensors", desc: "Compile-time shape-verified tensors executed via WGSL Vulkan GPU shaders or multi-core Rayon CPU.", code: "W1: tensor<f32, [6, 4]>\nout = relu(x @ W1)" },
           { sig: "epoch N { ... } / mse / grad / train / save / load", tag: "Autodiff Training", desc: "Chain-rule multi-layer backpropagation, gradient descent, and binary weight persistence.", code: "epoch 10 {\n    out = relu(x @ W1) @ W2\n    loss = mse(out, target)\n    train(W2, grad(loss, W2), 0.15)\n    train(W1, grad(loss, W1), 0.15)\n}" }
         ]
       },
       {
-        category: "3. NLP, Generative LLMs & Formal Symbolic AI",
+        num: "03",
+        category: "NLP, Generative LLMs & Formal Symbolic AI",
         items: [
           { sig: "llm(prompt) / llm_constrained(prompt, \"A | B\")", tag: "NLP & GenAI", desc: "Prompts local LLMs with live variable interpolation and formal post-decoder grammar locks.", code: "action = llm_constrained(\"Confidence {conf}. Choose.\", \"APPROVE | HOLD | REJECT\")" },
           { sig: "infer(probs) / rule Guard(x) { require cond }", tag: "Symbolic Logic", desc: "Deduces probabilistic state confidence and enforces hard mathematical safety rules.", code: "rule Safety(conf, loss) {\n    require conf >= 0.35 && loss < 0.05\n}" }
         ]
       },
       {
-        category: "4. Reinforcement Learning, Knowledge Graphs & Search Optimization",
+        num: "04",
+        category: "Reinforcement Learning, Knowledge Graphs & Search",
         items: [
           { sig: "rl_update(q_table, state, action, reward, lr)", tag: "Reinforcement Learning", desc: "Updates Q-Learning state-action reward tables for autonomous agents and game AI.", code: "q_table: tensor<f32, [4, 2]>\nq_val = rl_update(q_table, 0, 1, 10.0, 0.1)" },
           { sig: "kg_assert(subj, rel, obj) / kg_query(subj, rel)", tag: "Knowledge Graphs", desc: "Builds semantic entity-relationship triples and queries connected facts.", code: "kg_assert(\"Falcon9\", \"uses_propellant\", \"RP1_LOX\")\nfuel = kg_query(\"Falcon9\", \"uses_propellant\")" },
@@ -79,7 +421,8 @@
         ]
       },
       {
-        category: "5. Computer Vision, 3D Video, Robotics & Engineering",
+        num: "05",
+        category: "Computer Vision, 3D Video, Robotics & Engineering",
         items: [
           { sig: "capture_frame / load_image / conv2d / tensor3d / conv3d / project_3d", tag: "Vision & 3D", desc: "Processes 2D images, live camera video streams, 3D volumetric scans, and 3D-to-2D projections.", code: "frame = capture_frame(0, 6, 6)\nfeat = conv2d(frame, kernel)" },
           { sig: "pid(target, cur, kp, ki, kd) / serial_send(port, cmd)", tag: "Robotics", desc: "Executes PID hardware control loops and sends UART serial commands to actuators.", code: "steer = pid(0.0, err, 0.5, 0.05, 0.1)\nserial_send(\"/dev/ttyUSB0\", \"STEER_OK\")" },
@@ -87,7 +430,8 @@
         ]
       },
       {
-        category: "6. Enterprise Databases, Voice, Web & Language Bridges",
+        num: "06",
+        category: "Enterprise Databases, Voice, Web & Bridges",
         items: [
           { sig: "sql_query(conn, sql) / mongo_exec(uri, coll, json)", tag: "Databases", desc: "Connects to PostgreSQL, SQL Server (blocking DROP/DELETE), and MongoDB.", code: "rows = sql_query(\"postgres://localhost:5432/db\", \"SELECT * FROM logs\")" },
           { sig: "speak(text) / listen_mic(secs) / shell(cmd) / http_get(url)", tag: "Voice & OS", desc: "Offline speech synthesis, voice input hooks, sandboxed OS commands, and HTTP fetching.", code: "speak(\"All systems verified.\")" },
@@ -95,13 +439,13 @@
         ]
       },
       {
-        category: "7. Explainable AI (XAI), Alignment, Security, Governance & Quantum/Neuromorphic",
+        num: "07",
+        category: "XAI, Security, EU AI Act & Quantum/Neuromorphic",
         items: [
           { sig: "explain_weights(weight_tensor)", tag: "Explainable AI (XAI)", desc: "Reverse-engineers trained neural weights to identify top contributing features and attribution percentages.", code: "top_pct = explain_weights(W1)" },
           { sig: "sanitize_prompt(user_text)", tag: "Adversarial Security", desc: "Scans untrusted inputs for prompt injection and jailbreak attacks before LLM execution.", code: "clean = sanitize_prompt(raw_input)" },
           { sig: "audit_bias(group_a, group_b, max_gap)", tag: "EU AI Act & Ethics", desc: "Audits demographic parity across groups and enforces regulatory fairness thresholds.", code: "gap = audit_bias([0.84, 0.88], [0.82, 0.85], 0.05)" },
-          { sig: "spike_neuron(potential, thresh) / quantum_state(qubits)", tag: "Neuromorphic & Quantum", desc: "Simulates spiking neural network (SNN) membrane firing and multi-qubit quantum superposition states.", code: "spike = spike_neuron(0.78, 0.65)
-q_reg = quantum_state(3)" }
+          { sig: "spike_neuron(potential, thresh) / quantum_state(qubits)", tag: "Neuromorphic & Quantum", desc: "Simulates spiking neural network (SNN) membrane firing and multi-qubit quantum superposition states.", code: "spike = spike_neuron(0.78, 0.65)\nq_reg = quantum_state(3)" }
         ]
       }
     ];
@@ -115,7 +459,7 @@ q_reg = quantum_state(3)" }
           item.tag.toLowerCase().includes(q) || item.code.toLowerCase().includes(q)
         );
         if (!filtered.length) return "";
-        return `<section class="category"><h2>${cat.category}</h2>` + filtered.map(item => `
+        return `<section class="category"><h2 class="category-title"><span>${cat.num}.</span> ${cat.category}</h2>` + filtered.map(item => `
           <div class="fn-card">
             <div class="fn-header"><span class="fn-sig">${item.sig}</span><span class="badge">${item.tag}</span></div>
             <p class="fn-desc">${item.desc}</p>
