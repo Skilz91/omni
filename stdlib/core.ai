@@ -1,0 +1,14 @@
+// OMNI v2.7.0 Official Standard Library (stdlib/core.ai)
+// Import into any project with: import "stdlib/core.ai"
+
+fn quick_classify(input_vec, weight_mat) {
+    logits = relu(input_vec @ weight_mat)
+    probs = softmax(logits)
+    conf = infer(probs)
+    return conf
+}
+
+fn clamp_percent(val) {
+    pct = clamp(val * 100.0, 0.0, 100.0)
+    return pct
+}
