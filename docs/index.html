@@ -493,12 +493,20 @@
       },
       {
         num: "11",
-        category: "Databases, Web Frameworks (Next.js, React, JS) & Bridges",
+        category: "Web Frameworks (Next.js, React, JavaScript & TypeScript)",
+        items: [
+          { sig: "Next.js 15 & React 19 Client (App Router / TSX)", tag: "Next.js / React", desc: "Connects Next.js and React applications directly to OMNI's CORS-enabled REST API (POST /predict).", code: "const res = await fetch(\"http://localhost:8080/predict\", {\n  method: \"POST\",\n  headers: { \"Content-Type\": \"application/json\" },\n  body: JSON.stringify([0.92, 0.88, 0.15, 0.95])\n});\nconst data = await res.json();" },
+          { sig: "JavaScript & TypeScript SDK (omniClient.ts)", tag: "JS / TypeScript", desc: "Strongly typed TypeScript interfaces (OmniPredictionResponse) and async fetch wrappers.", code: "export async function runOmni(input: number[]) {\n  const r = await fetch(\"http://localhost:8080/predict\", { method: \"POST\", body: JSON.stringify(input) });\n  return r.json();\n}" },
+          { sig: "omni web <file.ai> (Full-Stack HTML/JS Dashboard Compiler)", tag: "Web Generator", desc: "Automatically scaffolds a standalone HTML5/CSS3/JavaScript web dashboard and TypeScript SDK.", code: "omni web industrial_agent.ai" }
+        ]
+      },
+      {
+        num: "12",
+        category: "Enterprise Databases, CLI & 6 Language Bridges",
         items: [
           { sig: "sql_query(conn, sql) / mongo_exec(uri, coll, json)", tag: "SQL & NoSQL", desc: "Queries PostgreSQL & SQL Server (with DROP/DELETE protection) and writes MongoDB documents.", code: "rows = sql_query(\"postgres://localhost:5432/db\", \"SELECT * FROM logs LIMIT 10\")" },
-          { sig: "Next.js & React (TypeScript Client)", tag: "Web Frontend", desc: "Connects Next.js 15 / React 19 frontends directly to OMNI's CORS-enabled REST API (POST /predict).", code: "const res = await fetch(\"http://localhost:8080/predict\", {\n  method: \"POST\",\n  headers: { \"Content-Type\": \"application/json\" },\n  body: JSON.stringify([0.92, 0.88, 0.15, 0.95])\n});\nconst data = await res.json();" },
-          { sig: "omni web <file.ai> (Vanilla JS & HTML Generator)", tag: "Web Compiler", desc: "Auto-generates a typed TypeScript SDK (omniClient.ts) and zero-dependency browser UI.", code: "omni web industrial_agent.ai" },
-          { sig: "Python, C# (ASP.NET Core), Java, C++, C & PHP Bridges", tag: "Enterprise Bridges", desc: "Ready-to-use integration clients in bridges/ for Python, C#, Java, C++, C, and PHP.", code: "omni new my_app\nomni serve industrial_agent.ai\nomni build deep_omni.ai" }
+          { sig: "Python, C# (ASP.NET Core), Java, C++, C & PHP Bridges", tag: "Language Bridges", desc: "Ready-to-use integration clients in bridges/ for Python, C#, Java, C++, C, and PHP.", code: "// Start API server for any language bridge:\nomni serve industrial_agent.ai" },
+          { sig: "omni new / run / serve / web / build / repl", tag: "OMNI CLI", desc: "Scaffolds projects, runs AST scripts, launches REST APIs, exports web apps, and compiles standalone binaries.", code: "omni new my_app\nomni build deep_omni.ai\nomni repl" }
         ]
       }
     ];
