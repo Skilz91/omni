@@ -24,7 +24,7 @@ fn main() {
         let proj = &args[2];
         let _ = std::fs::create_dir_all(proj);
         let starter = format!(
-            "// Starter OMNI v2.7.0 Project: {}\nmodel {}Agent {{\n    x: tensor<f32, [1, 4]>\n    W: tensor<f32, [4, 2]>\n    probs = softmax(relu(x @ W))\n    conf = infer(probs)\n    rule SafeCheck(conf) {{\n        require conf > 0.20\n    }}\n    out = llm_constrained(\"Confidence is {{conf}}. Select status.\", \"READY | HOLD\")\n}}\n",
+            "// Starter OMNI v2.8.0 Project: {}\nmodel {}Agent {{\n    x: tensor<f32, [1, 4]>\n    W: tensor<f32, [4, 2]>\n    probs = softmax(relu(x @ W))\n    conf = infer(probs)\n    rule SafeCheck(conf) {{\n        require conf > 0.20\n    }}\n    out = llm_constrained(\"Confidence is {{conf}}. Select status.\", \"READY | HOLD\")\n}}\n",
             proj, proj
         );
         let _ = std::fs::write(format!("{}/main.ai", proj), starter);
@@ -34,7 +34,7 @@ fn main() {
     }
 
     if args.len() < 3 || (args[1] != "run" && args[1] != "build" && args[1] != "serve" && args[1] != "web") {
-        eprintln!("OMNI Industrial AI Compiler v2.7.0");
+        eprintln!("OMNI Industrial AI Compiler v2.8.0");
         eprintln!("Usage:");
         eprintln!("  omni repl              Start interactive AST AI shell");
         eprintln!("  omni run <file.ai>     Compile & execute an OMNI program");
@@ -49,7 +49,7 @@ fn main() {
     let source = fs::read_to_string(filename)
         .unwrap_or_else(|_| panic!("Error: Could not read OMNI file '{}'", filename));
 
-    println!("=== OMNI INDUSTRIAL AI COMPILER v2.7.0 ===");
+    println!("=== OMNI INDUSTRIAL AI COMPILER v2.8.0 ===");
     println!("Target File: {}\n", filename);
 
     let mut lexer = Token::lexer(&source);

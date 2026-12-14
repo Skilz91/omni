@@ -437,7 +437,7 @@ impl<'a> Parser<'a> {
                 self.expect(Token::RBrace)?;
                 Ok(Expr::Map(entries))
             }
-            Some(tok @ (Token::Ident(_) | Token::Relu | Token::Softmax | Token::Mse | Token::Grad | Token::Train | Token::Infer | Token::Llm | Token::LlmConstrained | Token::Load | Token::Save | Token::Len | Token::Push | Token::Conv2d | Token::Pid | Token::Distance | Token::Lerp | Token::Clamp | Token::Random | Token::CaptureFrame | Token::LoadImage | Token::Shell | Token::SerialSend | Token::HttpGet | Token::Speak | Token::ListenMic | Token::SqlQuery | Token::MongoExec | Token::Tensor3d | Token::Conv3d | Token::Project3d | Token::LogicGate | Token::FftMagnitude | Token::CircuitSolve)) => {
+            Some(tok @ (Token::Ident(_) | Token::Relu | Token::Softmax | Token::Mse | Token::Grad | Token::Train | Token::Infer | Token::Llm | Token::LlmConstrained | Token::Load | Token::Save | Token::Len | Token::Push | Token::Conv2d | Token::Pid | Token::Distance | Token::Lerp | Token::Clamp | Token::Random | Token::CaptureFrame | Token::LoadImage | Token::Shell | Token::SerialSend | Token::HttpGet | Token::Speak | Token::ListenMic | Token::SqlQuery | Token::MongoExec | Token::Tensor3d | Token::Conv3d | Token::Project3d | Token::LogicGate | Token::FftMagnitude | Token::CircuitSolve | Token::RlUpdate | Token::KgAssert | Token::KgQuery | Token::AstarPath)) => {
                 let name = match tok {
                     Token::Ident(s) => s,
                     Token::Relu => "relu".into(),
@@ -473,6 +473,10 @@ impl<'a> Parser<'a> {
                     Token::LogicGate => "logic_gate".into(),
                     Token::FftMagnitude => "fft_magnitude".into(),
                     Token::CircuitSolve => "circuit_solve".into(),
+                    Token::RlUpdate => "rl_update".into(),
+                    Token::KgAssert => "kg_assert".into(),
+                    Token::KgQuery => "kg_query".into(),
+                    Token::AstarPath => "astar_path".into(),
                     _ => unreachable!(),
                 };
 

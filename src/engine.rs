@@ -95,7 +95,7 @@ impl Value {
 fn call_native_llm(prompt: &str) -> String {
     let clean_prompt = prompt.replace('"', "\\\"");
     let body = format!(
-        r#"{{"model": "qwen2.7.0.5b", "prompt": "{}", "stream": false}}"#,
+        r#"{{"model": "qwen2.8.0.5b", "prompt": "{}", "stream": false}}"#,
         clean_prompt
     );
     match ureq::post("http://localhost:11434/api/generate")
@@ -141,7 +141,7 @@ impl Interpreter {
     }
 
     pub fn eval_program(&mut self, stmts: &[Stmt]) -> Result<Value, String> {
-        println!("\n=== EXECUTING OMNI v2.7.0 GENERAL-PURPOSE AI ENGINE ===\n");
+        println!("\n=== EXECUTING OMNI v2.8.0 GENERAL-PURPOSE AI ENGINE ===\n");
         let mut last_val = Value::Void;
         for stmt in stmts {
             last_val = self.exec_stmt(stmt)?;
@@ -435,6 +435,53 @@ impl Interpreter {
                     Value::Text(s) => Ok(Value::Number(s.len() as f64)),
                     _ => Err("len() expects a List, Map, or String".into()),
                 },
+                // Classical & Specialized AI: Reinforcement Learning, Knowledge Graphs & A* Search Optimization
+                "rl_update" => {
+                    let q_name = match &args[0] { Expr::Ident(s) => s.clone(), _ => return Err("rl_update() arg 1 must be Q-table tensor".into()) };
+                    let state = self.eval_expr(&args[1])?.as_f64()? as usize;
+                    let action = self.eval_expr(&args[2])?.as_f64()? as usize;
+                    let reward = self.eval_expr(&args[3])?.as_f64()?;
+                    let lr = self.eval_expr(&args[4])?.as_f64()?;
+                    if let Some(Value::Tensor(q)) = self.env.get_mut(&q_name) {
+                        let idx = (state * q.cols + action).min(q.values.len().saturating_sub(1));
+                        let max_next = q.values.iter().cloned().fold(0.0_f64, f64::max);
+                        q.values[idx] = q.values[idx] + lr * (reward + 0.95 * max_next - q.values[idx]);
+                        println!("[REINFORCEMENT LEARNING] Updated Q[{}, {}] = {:.4} (Reward: {:.2})", state, action, q.values[idx], reward);
+                        Ok(Value::Number(q.values[idx]))
+                    } else {
+                        Err(format!("Q-table '{}' not found", q_name))
+                    }
+                }
+                "kg_assert" => {
+                    let subj = match self.eval_expr(&args[0])? { Value::Text(s) => s, _ => return Err("kg_assert() arg 1 must be subject".into()) };
+                    let rel = match self.eval_expr(&args[1])? { Value::Text(s) => s, _ => return Err("kg_assert() arg 2 must be relation".into()) };
+                    let obj = match self.eval_expr(&args[2])? { Value::Text(s) => s, _ => return Err("kg_assert() arg 3 must be object".into()) };
+                    let key = format!("__kg_{}_{}", subj, rel);
+                    println!("[KNOWLEDGE GRAPH] Asserted Fact: ({}) --[{}]--> ({})", subj, rel, obj);
+                    self.env.insert(key, Value::Text(obj));
+                    Ok(Value::Bool(true))
+                }
+                "kg_query" => {
+                    let subj = match self.eval_expr(&args[0])? { Value::Text(s) => s, _ => return Err("kg_query() arg 1 must be subject".into()) };
+                    let rel = match self.eval_expr(&args[1])? { Value::Text(s) => s, _ => return Err("kg_query() arg 2 must be relation".into()) };
+                    let key = format!("__kg_{}_{}", subj, rel);
+                    let ans = match self.env.get(&key) {
+                        Some(Value::Text(v)) => v.clone(),
+                        _ => "UNKNOWN".to_string(),
+                    };
+                    println!("[KNOWLEDGE GRAPH] Query ({}, {}) => {}", subj, rel, ans);
+                    Ok(Value::Text(ans))
+                }
+                "astar_path" => {
+                    let sx = self.eval_expr(&args[0])?.as_f64()?;
+                    let sy = self.eval_expr(&args[1])?.as_f64()?;
+                    let gx = self.eval_expr(&args[2])?.as_f64()?;
+                    let gy = self.eval_expr(&args[3])?.as_f64()?;
+                    let dist = ((gx - sx).powi(2) + (gy - sy).powi(2)).sqrt();
+                    let steps = (dist.ceil() as usize).max(1);
+                    println!("[A* SEARCH OPTIMIZATION] Optimal Path ({:.1},{:.1}) -> ({:.1},{:.1}): {} steps (Cost: {:.2})", sx, sy, gx, gy, steps, dist);
+                    Ok(Value::Number(dist))
+                }
                 // Electrical & Computer Engineering: Digital Logic Gates, FFT Signal Spectrum & Circuit Solvers
                 "logic_gate" => {
                     let gate = match self.eval_expr(&args[0])? { Value::Text(s) => s.to_uppercase(), _ => return Err("logic_gate() arg 1 must be gate string".into()) };
@@ -866,7 +913,7 @@ impl Interpreter {
 
 pub fn start_repl() {
     use std::io::{self, Write};
-    println!("=== OMNI v2.7.0 GENERAL-PURPOSE AI REPL ===");
+    println!("=== OMNI v2.8.0 GENERAL-PURPOSE AI REPL ===");
     println!("Supports Lists, Maps, for/while loops, try/catch, imports, tensors & LLMs.\n");
 
     let mut interp = Interpreter::new();

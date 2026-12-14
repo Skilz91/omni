@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OMNI v2.8.0 — Complete AI Language & Standard Library</title>
+  <style>
+    :root { --bg: #0b1120; --card: #131c31; --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --border: #1e293b; --code-bg: #060a14; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #0f172a; border-bottom: 1px solid var(--border); padding: 28px 20px; text-align: center; }
+    header h1 { margin: 0; font-size: 2rem; color: var(--accent); }
+    header p { color: var(--muted); max-width: 760px; margin: 8px auto 18px; }
+    .toolbar { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; max-width: 780px; margin: 0 auto; }
+    input[type="search"] { flex: 1; min-width: 260px; padding: 12px 16px; border-radius: 8px; border: 1px solid #334155; background: var(--code-bg); color: var(--text); font-size: 15px; }
+    button { padding: 12px 18px; border-radius: 8px; border: none; background: var(--accent); color: #082f49; font-weight: 700; cursor: pointer; font-size: 14px; }
+    main { max-width: 960px; margin: 32px auto; padding: 0 20px 60px; }
+    .category { margin-bottom: 36px; }
+    .category h2 { border-bottom: 2px solid var(--border); padding-bottom: 8px; color: #7dd3fc; font-size: 1.35rem; }
+    .fn-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; margin-bottom: 16px; }
+    .fn-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .fn-sig { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.05rem; color: #34d399; font-weight: 700; }
+    .badge { background: #1e293b; color: #38bdf8; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .fn-desc { color: #cbd5e1; margin: 8px 0 12px; font-size: 0.95rem; }
+    pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 0; position: relative; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9rem; color: #e2e8f0; }
+    .copy-btn { position: absolute; top: 8px; right: 8px; background: #1e293b; color: #cbd5e1; padding: 4px 10px; font-size: 12px; border-radius: 6px; }
+    @media print {
+      body { background: #ffffff; color: #0f172a; }
+      header { background: #ffffff; border-bottom: 2px solid #cbd5e1; }
+      header h1, .category h2 { color: #0369a1; }
+      .toolbar, .copy-btn { display: none !important; }
+      .fn-card { background: #f8fafc; border: 1px solid #cbd5e1; break-inside: avoid; }
+      pre { background: #f1f5f9; border: 1px solid #cbd5e1; }
+      code { color: #0f172a; }
+      .fn-sig { color: #047857; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>OMNI v2.8.0 — Official Language Reference &amp; AI Library</h1>
+    <p>Complete educational &amp; engineering manual covering Deep Learning, LLMs, Reinforcement Learning, Knowledge Graphs, A* Search, Computer Vision, Robotics, Databases &amp; Web APIs.</p>
+    <div class="toolbar">
+      <input type="search" id="searchBox" placeholder="Search functions (e.g., tensor, rl_update, kg_query, astar_path, llm_constrained, conv3d)..." oninput="filterDocs()" />
+      <button onclick="window.print()">Download / Save as PDF</button>
+    </div>
+  </header>
+  <main id="docsContainer"></main>
+  <script>
+    const DOCS = [
+      {
+        category: "1. Core Language, Structs, Control Flow & Modules",
+        items: [
+          { sig: "model Name { ... } / struct Name { ... }", tag: "Architecture", desc: "Defines executable AI model containers and data-oriented structs (accessed via obj.field).", code: "struct Node { W: tensor<f32, [6, 4]>, limit: f32 }\nn = Node { W: w1, limit: 0.30 }" },
+          { sig: "fn name(p1, p2) { ... return val }", tag: "Functions", desc: "Defines reusable parameterized functions with local scope and return values.", code: "fn predict(x, W) {\n    return infer(softmax(relu(x @ W)))\n}" },
+          { sig: "if / else / for / while / try / catch / import", tag: "General Purpose", desc: "Full control flow, dynamic Lists [a,b], Maps {\"k\":v}, error recovery, and module imports.", code: "import \"stdlib/core.ai\"\ntry { load(x, \"data.csv\") } catch err { load(x, \"fallback.csv\") }" }
+        ]
+      },
+      {
+        category: "2. Machine Learning, Deep Learning & GPU Compute",
+        items: [
+          { sig: "W: tensor<f32, [rows, cols]> / x @ W", tag: "GPU/CPU Tensors", desc: "Compile-time shape-verified tensors executed via WGSL Vulkan GPU shaders or multi-core Rayon CPU.", code: "W1: tensor<f32, [6, 4]>\nout = relu(x @ W1)" },
+          { sig: "epoch N { ... } / mse / grad / train / save / load", tag: "Autodiff Training", desc: "Chain-rule multi-layer backpropagation, gradient descent, and binary weight persistence.", code: "epoch 10 {\n    out = relu(x @ W1) @ W2\n    loss = mse(out, target)\n    train(W2, grad(loss, W2), 0.15)\n    train(W1, grad(loss, W1), 0.15)\n}" }
+        ]
+      },
+      {
+        category: "3. NLP, Generative LLMs & Formal Symbolic AI",
+        items: [
+          { sig: "llm(prompt) / llm_constrained(prompt, \"A | B\")", tag: "NLP & GenAI", desc: "Prompts local LLMs with live variable interpolation and formal post-decoder grammar locks.", code: "action = llm_constrained(\"Confidence {conf}. Choose.\", \"APPROVE | HOLD | REJECT\")" },
+          { sig: "infer(probs) / rule Guard(x) { require cond }", tag: "Symbolic Logic", desc: "Deduces probabilistic state confidence and enforces hard mathematical safety rules.", code: "rule Safety(conf, loss) {\n    require conf >= 0.35 && loss < 0.05\n}" }
+        ]
+      },
+      {
+        category: "4. Reinforcement Learning, Knowledge Graphs & Search Optimization",
+        items: [
+          { sig: "rl_update(q_table, state, action, reward, lr)", tag: "Reinforcement Learning", desc: "Updates Q-Learning state-action reward tables for autonomous agents and game AI.", code: "q_table: tensor<f32, [4, 2]>\nq_val = rl_update(q_table, 0, 1, 10.0, 0.1)" },
+          { sig: "kg_assert(subj, rel, obj) / kg_query(subj, rel)", tag: "Knowledge Graphs", desc: "Builds semantic entity-relationship triples and queries connected facts.", code: "kg_assert(\"Falcon9\", \"uses_propellant\", \"RP1_LOX\")\nfuel = kg_query(\"Falcon9\", \"uses_propellant\")" },
+          { sig: "astar_path(start_x, start_y, goal_x, goal_y)", tag: "Search & Pathfinding", desc: "Computes optimal A* spatial navigation path cost between coordinates.", code: "cost = astar_path(0.0, 0.0, 12.0, 16.0)" }
+        ]
+      },
+      {
+        category: "5. Computer Vision, 3D Video, Robotics & Engineering",
+        items: [
+          { sig: "capture_frame / load_image / conv2d / tensor3d / conv3d / project_3d", tag: "Vision & 3D", desc: "Processes 2D images, live camera video streams, 3D volumetric scans, and 3D-to-2D projections.", code: "frame = capture_frame(0, 6, 6)\nfeat = conv2d(frame, kernel)" },
+          { sig: "pid(target, cur, kp, ki, kd) / serial_send(port, cmd)", tag: "Robotics", desc: "Executes PID hardware control loops and sends UART serial commands to actuators.", code: "steer = pid(0.0, err, 0.5, 0.05, 0.1)\nserial_send(\"/dev/ttyUSB0\", \"STEER_OK\")" },
+          { sig: "logic_gate(gate, a, b) / fft_magnitude(sig) / circuit_solve(V, R)", tag: "EE & CompE", desc: "Simulates digital logic gates, FFT frequency spectra, and DC circuit current/power.", code: "bit = logic_gate(\"XOR\", 1.0, 0.0)\npower = circuit_solve(48.0, 6.0)" }
+        ]
+      },
+      {
+        category: "6. Enterprise Databases, Voice, Web & Language Bridges",
+        items: [
+          { sig: "sql_query(conn, sql) / mongo_exec(uri, coll, json)", tag: "Databases", desc: "Connects to PostgreSQL, SQL Server (blocking DROP/DELETE), and MongoDB.", code: "rows = sql_query(\"postgres://localhost:5432/db\", \"SELECT * FROM logs\")" },
+          { sig: "speak(text) / listen_mic(secs) / shell(cmd) / http_get(url)", tag: "Voice & OS", desc: "Offline speech synthesis, voice input hooks, sandboxed OS commands, and HTTP fetching.", code: "speak(\"All systems verified.\")" },
+          { sig: "omni new / run / serve / web / build / repl", tag: "CLI & Bridges", desc: "Includes ready-to-use bridges/ for C, C++, C# (ASP.NET Core), Java, PHP, Python, and Next.js.", code: "omni serve industrial_agent.ai\nomni web industrial_agent.ai" }
+        ]
+      }
+    ];
+
+    function render(filter = "") {
+      const container = document.getElementById("docsContainer");
+      const q = filter.toLowerCase();
+      container.innerHTML = DOCS.map(cat => {
+        const filtered = cat.items.filter(item =>
+          item.sig.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) ||
+          item.tag.toLowerCase().includes(q) || item.code.toLowerCase().includes(q)
+        );
+        if (!filtered.length) return "";
+        return `<section class="category"><h2>${cat.category}</h2>` + filtered.map(item => `
+          <div class="fn-card">
+            <div class="fn-header"><span class="fn-sig">${item.sig}</span><span class="badge">${item.tag}</span></div>
+            <p class="fn-desc">${item.desc}</p>
+            <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code>${item.code.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</code></pre>
+          </div>
+        `).join("") + `</section>`;
+      }).join("");
+    }
+    function filterDocs() { render(document.getElementById("searchBox").value); }
+    function copyCode(btn) {
+      navigator.clipboard.writeText(btn.nextElementSibling.innerText);
+      btn.innerText = "Copied!";
+      setTimeout(() => btn.innerText = "Copy", 1500);
+    }
+    render();
+  </script>
+</body>
+</html>

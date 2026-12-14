@@ -107,6 +107,14 @@ pub enum Token {
     FftMagnitude,
     #[token("circuit_solve")]
     CircuitSolve,
+    #[token("rl_update")]
+    RlUpdate,
+    #[token("kg_assert")]
+    KgAssert,
+    #[token("kg_query")]
+    KgQuery,
+    #[token("astar_path")]
+    AstarPath,
     // Data Types
     #[token("f16")]
     F16,
