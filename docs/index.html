@@ -347,7 +347,7 @@
 
   <section class="hero">
     <div class="eyebrow">INTRODUCING OMNI v2.9.0</div>
-    <h1>THE TRULY AI-NATIVE LANGUAGE <span>FOR ZERO-PYTHON SYSTEMS</span></h1>
+    <h1>THE TRULY AI-NATIVE LANGUAGE <span>FOR UNIVERSAL AI SYSTEMS</span></h1>
 
     <div class="toolbar">
       <input type="search" id="searchBox" placeholder="Search any topic or function (e.g., tensor, llm_constrained, explain_weights, conv3d)..." oninput="filterDocs()" />
@@ -360,7 +360,7 @@
   <main id="docsContainer"></main>
 
   <footer>
-    ω OMNI v2.9.0 Industrial AI Programming Language · Pure Rust, Vulkan GPU &amp; Zero Python
+    ω OMNI v2.9.0 Industrial AI Programming Language · Pure Rust, Vulkan GPU &amp; Universal Language Bridges
   </footer>
 
   <script>
@@ -468,7 +468,7 @@
         );
         if (!filtered.length) return "";
         return `
-          <details class="topic-box" ${isSearching || cIdx === 0 ? "open" : ""}>
+          <details class="topic-box" ${isSearching ? "open" : ""}>
             <summary>
               <div class="topic-header-left">
                 <span class="topic-num">${cat.num}.</span>
