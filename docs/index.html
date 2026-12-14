@@ -632,18 +632,46 @@
       setTimeout(() => btn.innerText = "Copy", 1500);
     }
 
-    function submitBetaLead() {
+    const FORMSPREE_ENDPOINT = "https://formspree.io";
+
+    async function submitBetaLead() {
       const comp = document.getElementById("leadCompany").value.trim() || "Enterprise Team";
       const email = document.getElementById("leadEmail").value.trim();
-      const track = document.getElementById("leadTrack").value;
+      const env = document.getElementById("leadEnv").value;
+      const useCase = document.getElementById("leadUseCase").value.trim() || "General EU AI Act Compliance";
       const msg = document.getElementById("betaConfirm");
-      if (!email) { msg.style.display = "block"; msg.style.color = "#b91c1c"; msg.innerText = "Please enter a valid email address."; return; }
-      const title = encodeURIComponent("OMNI Enterprise Beta Request: " + comp);
-      const body = encodeURIComponent("Company: " + comp + "\nEmail: " + email + "\nTrack: " + track + "\nRequested via OMNI v3.3.0 Portal");
-      const issueUrl = "https://github.com" + title + "&body=" + body;
+
+      if (!email || !email.includes("@")) {
+        msg.style.display = "block";
+        msg.style.color = "#b91c1c";
+        msg.innerText = "Please enter a valid work email address.";
+        return;
+      }
+
       msg.style.display = "block";
+      msg.style.color = "#232833";
+      msg.innerText = "Submitting enterprise pilot request...";
+
+      if (!FORMSPREE_ENDPOINT.includes("YOUR_FORMSPREE_ID")) {
+        try {
+          const res = await fetch(FORMSPREE_ENDPOINT, {
+            method: "POST",
+            headers: { "Accept": "application/json", "Content-Type": "application/json" },
+            body: JSON.stringify({ company: comp, email: email, deployment: env, use_case: useCase })
+          });
+          if (res.ok) {
+            msg.style.color = "#047857";
+            msg.innerText = "✓ Thank you! Your Enterprise Pilot request has been received. We will contact " + email + " within 24 hours.";
+            return;
+          }
+        } catch (err) { /* Fall through to reliable backup */ }
+      }
+
+      const subject = encodeURIComponent("OMNI Enterprise Beta Pilot: " + comp);
+      const bodyText = encodeURIComponent("Company: " + comp + "\nWork Email: " + email + "\nDeployment: " + env + "\nEU AI Act Use Case: " + useCase);
+      const issueUrl = "https://github.com" + subject + "&body=" + bodyText;
       msg.style.color = "#047857";
-      msg.innerHTML = "Request prepared! <a href=\"" + issueUrl + "\" target=\"_blank\" style=\"color:#d96638;font-weight:700;\">Click here to submit directly via GitHub</a>.";
+      msg.innerHTML = "✓ Request ready! <a href=\"" + issueUrl + "\" target=\"_blank\" style=\"color:#d96638;font-weight:700;\">Confirm &amp; Send via GitHub</a> or email your details directly.";
     }
 
     async function runPlayground() {
