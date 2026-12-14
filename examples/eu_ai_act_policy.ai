@@ -1,0 +1,16 @@
+// Shared Polyglot Policy: Works identically across TypeScript, Go, Java, C#, Rust, C++ & Python
+model EuAiActPolicy {
+    q4_weights = load_gguf("Qwen2.5-0.5B-Q4_0.gguf")
+    clean_input = sanitize_prompt("Evaluate European enterprise loan risk score.")
+    parity_gap = audit_bias([0.86, 0.88, 0.85], [0.84, 0.87, 0.85], 0.05)
+    conf = infer(softmax(q4_weights))
+
+    rule SafeCheck(parity_gap, conf) {
+        require parity_gap <= 0.05 && conf > 0.01
+    }
+
+    verdict = llm_constrained(
+        "Parity gap {parity_gap}, confidence {conf}. Issue EU AI Act decision.",
+        "COMPLIANT_APPROVE | HUMAN_REVIEW | BLOCKED"
+    )
+}
