@@ -1,10 +1,15 @@
-# OMNI Industrial AI Programming Language (v2.7.0)
+# ω OMNI v2.9.0 — The EU AI Act–Ready, Zero-Hallucination AI Programming Language
 
-OMNI is a standalone, pure-Rust, zero-Python programming language unifying Deep Learning, Generative LLMs, Probabilistic Inference, Symbolic Logic, Robotics, Computer Vision, 3D Spatial AI, Databases, Electrical/Computer Engineering, and Full-Stack Web/Enterprise Bridges into a single industrial AST compiler.
+**OMNI** is a standalone, pure-Rust AI programming language and runtime engineered for **verifiable, on-premise, zero-hallucination AI systems**.
 
-## Core Capabilities
-- **GPU & Multi-Core Deep Learning (`wgpu` Vulkan/WGSL + `rayon`):** `tensor`, `tensor3d`, `@`, `relu`, `softmax`, `mse`, chain-rule `grad`, `train`, `epoch`.
-- **Formal Grammar-Constrained LLMs:** `llm` and `llm_constrained` with live variable interpolation and formal output locks.
-- **Robotics, Vision, Video & Engineering:** `capture_frame`, `load_image`, `conv2d`, `conv3d`, `project_3d`, `pid`, `serial_send`, `logic_gate`, `fft_magnitude`, `circuit_solve`, `speak`, `listen_mic`.
-- **Databases & OS Automation:** `sql_query` (PostgreSQL & SQL Server), `mongo_exec` (MongoDB), sandboxed `shell`, `http_get`.
-- **General-Purpose & Enterprise Bridges:** `struct`, `fn`, `List`, `Map`, `for`, `while`, `try/catch`, `import`, `omni new`, `omni repl`, `omni serve`, `omni web`, `omni build`, plus ready-to-use `bridges/` for **C# / ASP.NET Core**, **Java**, **PHP**, **C++**, and **Next.js / TypeScript**.
+Unlike fragmented Python toolchains where LLMs can hallucinate or leak sensitive data to external clouds, OMNI unifies **Deep Learning (Vulkan GPU / Rayon CPU)**, **Formal Grammar-Constrained LLMs**, **Symbolic Safety Rules**, **Explainable AI (XAI)**, **Robotics/Vision**, and **Enterprise Bridges** into a single compiled language.
+
+## Why Enterprises & Developers Choose OMNI
+- **EU AI Act & GDPR Ready by Design:** Runs 100% locally on your hardware with built-in demographic bias auditing (`audit_bias`), prompt-injection defense (`sanitize_prompt`), mechanistic weight interpretability (`explain_weights`), and formal safety guardrails (`rule` / `require`).
+- **Zero-Hallucination LLM Control (`llm_constrained`):** Mathematically locks LLM outputs to strictly permitted action tokens.
+- **Works With Every Existing Stack:** Drop-in client bridges included in `bridges/` for **Python**, **C# / ASP.NET Core**, **Java**, **C**, **C++**, **PHP**, and **Next.js / TypeScript** via `omni serve`.
+- **Complete 9-Domain Library (`docs/`):** Covers Core Architecture, Collections, Deep Learning, LLMs, Reinforcement Learning, Knowledge Graphs, A* Search, 2D/3D Vision, Robotics, EE/CompE, XAI, and Databases.
+
+## Licensing (Dual License)
+- **Open-Source Core:** Free for students, researchers, and AGPL-3.0 open-source projects (`LICENSE`).
+- **Commercial & Enterprise Use:** Proprietary/closed-source deployment requires a Commercial License (`COMMERCIAL_LICENSE.md`).
