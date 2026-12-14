@@ -1,0 +1,22 @@
+// Real-World Project 1: EU AI Act Financial & Credit Risk Analyzer
+model FinancialRiskAnalyzer {
+    market_vec: tensor<f32, [1, 6]>
+    load(market_vec, "grid_telemetry.csv")
+    risk_weights = load_safetensors("credit_risk_v3.safetensors")
+
+    // 1. Statistical & XAI Feature Audit
+    avg_signal = mean(market_vec)
+    parity_gap = audit_bias([0.85, 0.87, 0.84], [0.83, 0.86, 0.84], 0.05)
+    risk_score = infer(softmax(normalize(market_vec)))
+
+    // 2. Formal Financial Safety Guardrail
+    rule BaselAndEuCompliance(parity_gap, risk_score) {
+        require parity_gap <= 0.05 && risk_score > 0.15
+    }
+
+    // 3. Deterministic Lending / Risk Verdict
+    verdict = llm_constrained(
+        "Mean signal {avg_signal}, risk score {risk_score}, parity gap {parity_gap}. Issue verdict.",
+        "APPROVE_FACILITY | MANUAL_UNDERWRITING | DECLINE_HIGH_RISK"
+    )
+}

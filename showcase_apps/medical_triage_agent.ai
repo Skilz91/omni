@@ -1,0 +1,22 @@
+// Real-World Project 2: Explainable Medical Triage & 3D Scan Classifier
+model MedicalTriageAssistant {
+    // 1. 3D Volumetric Scan Analysis + XAI Weight Attribution
+    scan_3d = tensor3d(4, 6, 6)
+    diag_kernel: tensor<f32, [3, 3]>
+    w_triage: tensor<f32, [6, 4]>
+    load(w_triage, "grid_w1.omni")
+
+    anomaly_map = conv3d(scan_3d, diag_kernel)
+    scan_conf = infer(softmax(anomaly_map))
+    xai_top_feature = explain_weights(w_triage)
+
+    // 2. Strict Clinical Human-in-the-Loop Safety Rule
+    rule ClinicalSafetyGate(scan_conf, xai_top_feature) {
+        require scan_conf > 0.005 && xai_top_feature > 1.0
+    }
+
+    triage_level = llm_constrained(
+        "Scan confidence {scan_conf}, XAI top factor {xai_top_feature}%. Assign triage priority.",
+        "URGENT_SPECIALIST_REVIEW | ROUTINE_FOLLOWUP | NORMAL_BASELINE"
+    )
+}
