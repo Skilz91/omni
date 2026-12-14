@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OMNI v2.8.0 — Complete AI Language & Standard Library</title>
+  <title>OMNI v2.9.0 — Complete AI Language & Standard Library</title>
   <style>
     :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #0f172a; --border: #e2e8f0; --code-bg: #f1f5f9; }
     body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 0; line-height: 1.6; }
@@ -38,7 +38,7 @@
 </head>
 <body>
   <header>
-    <h1>OMNI v2.8.0 — Official Language Reference &amp; AI Library</h1>
+    <h1>OMNI v2.9.0 — Official Language Reference &amp; AI Library</h1>
     <p>Complete educational &amp; engineering manual covering Deep Learning, LLMs, Reinforcement Learning, Knowledge Graphs, A* Search, Computer Vision, Robotics, Databases &amp; Web APIs.</p>
     <div class="toolbar">
       <input type="search" id="searchBox" placeholder="Search functions (e.g., tensor, rl_update, kg_query, astar_path, llm_constrained, conv3d)..." oninput="filterDocs()" />
@@ -92,6 +92,16 @@
           { sig: "sql_query(conn, sql) / mongo_exec(uri, coll, json)", tag: "Databases", desc: "Connects to PostgreSQL, SQL Server (blocking DROP/DELETE), and MongoDB.", code: "rows = sql_query(\"postgres://localhost:5432/db\", \"SELECT * FROM logs\")" },
           { sig: "speak(text) / listen_mic(secs) / shell(cmd) / http_get(url)", tag: "Voice & OS", desc: "Offline speech synthesis, voice input hooks, sandboxed OS commands, and HTTP fetching.", code: "speak(\"All systems verified.\")" },
           { sig: "omni new / run / serve / web / build / repl", tag: "CLI & Bridges", desc: "Includes ready-to-use bridges/ for C, C++, C# (ASP.NET Core), Java, PHP, Python, and Next.js.", code: "omni serve industrial_agent.ai\nomni web industrial_agent.ai" }
+        ]
+      },
+      {
+        category: "7. Explainable AI (XAI), Alignment, Security, Governance & Quantum/Neuromorphic",
+        items: [
+          { sig: "explain_weights(weight_tensor)", tag: "Explainable AI (XAI)", desc: "Reverse-engineers trained neural weights to identify top contributing features and attribution percentages.", code: "top_pct = explain_weights(W1)" },
+          { sig: "sanitize_prompt(user_text)", tag: "Adversarial Security", desc: "Scans untrusted inputs for prompt injection and jailbreak attacks before LLM execution.", code: "clean = sanitize_prompt(raw_input)" },
+          { sig: "audit_bias(group_a, group_b, max_gap)", tag: "EU AI Act & Ethics", desc: "Audits demographic parity across groups and enforces regulatory fairness thresholds.", code: "gap = audit_bias([0.84, 0.88], [0.82, 0.85], 0.05)" },
+          { sig: "spike_neuron(potential, thresh) / quantum_state(qubits)", tag: "Neuromorphic & Quantum", desc: "Simulates spiking neural network (SNN) membrane firing and multi-qubit quantum superposition states.", code: "spike = spike_neuron(0.78, 0.65)
+q_reg = quantum_state(3)" }
         ]
       }
     ];

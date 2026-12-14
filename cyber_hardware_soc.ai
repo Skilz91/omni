@@ -1,0 +1,32 @@
+// OMNI v2.9.0: Defensive Cyber Security SOC & Phone/Laptop Hardware Diagnostic Suite
+model CyberAndHardwareSuite {
+    // 1. Cyber Security & Networking: Traffic Anomaly Classification
+    net_telemetry: tensor<f32, [1, 6]>
+    ids_weights: tensor<f32, [6, 4]>
+    load(net_telemetry, "grid_telemetry.csv")
+    load(ids_weights, "grid_w1.omni")
+
+    threat_score = infer(softmax(relu(net_telemetry @ ids_weights)))
+    clean_log = sanitize_prompt("GET /api/v1/status HTTP/1.1 200 OK")
+
+    // 2. Network Infrastructure & Phone/Laptop Parts Knowledge Graph
+    kg_assert("Core_Router_01", "protects_subnet", "10.0.10.0/24")
+    kg_assert("Laptop_Pro_16", "battery_spec", "96Wh_LiPo")
+    kg_assert("Phone_Flagship_X", "charging_ic", "USB_C_PD_45W")
+    verified_ic = kg_query("Phone_Flagship_X", "charging_ic")
+
+    // 3. Phone & Laptop Electrical Power & Thermal Check (20V USB-C PD, 4 Ohm Load)
+    power_check = circuit_solve(20.0, 4.0)
+    charge_amps = power_check[0]
+    charge_watts = power_check[1]
+
+    // 4. Formal Zero-Trust & Hardware Thermal Safety Rules
+    rule ZeroTrustAndThermalGuard(threat_score, charge_watts) {
+        require threat_score < 0.85 && charge_watts <= 100.0
+    }
+
+    action = llm_constrained(
+        "Threat score {threat_score}, device IC {verified_ic} drawing {charge_watts}W. Select action.",
+        "NORMAL_OPERATION | RATE_LIMIT_PORT | THROTTLE_CHARGING"
+    )
+}

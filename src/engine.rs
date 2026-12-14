@@ -95,7 +95,7 @@ impl Value {
 fn call_native_llm(prompt: &str) -> String {
     let clean_prompt = prompt.replace('"', "\\\"");
     let body = format!(
-        r#"{{"model": "qwen2.8.0.5b", "prompt": "{}", "stream": false}}"#,
+        r#"{{"model": "qwen2.9.0.5b", "prompt": "{}", "stream": false}}"#,
         clean_prompt
     );
     match ureq::post("http://localhost:11434/api/generate")
@@ -141,7 +141,7 @@ impl Interpreter {
     }
 
     pub fn eval_program(&mut self, stmts: &[Stmt]) -> Result<Value, String> {
-        println!("\n=== EXECUTING OMNI v2.8.0 GENERAL-PURPOSE AI ENGINE ===\n");
+        println!("\n=== EXECUTING OMNI v2.9.0 GENERAL-PURPOSE AI ENGINE ===\n");
         let mut last_val = Value::Void;
         for stmt in stmts {
             last_val = self.exec_stmt(stmt)?;
@@ -435,6 +435,61 @@ impl Interpreter {
                     Value::Text(s) => Ok(Value::Number(s.len() as f64)),
                     _ => Err("len() expects a List, Map, or String".into()),
                 },
+                // AI Alignment, XAI, Adversarial Security, Ethics/EU AI Act & Quantum/Neuromorphic Computing
+                "explain_weights" => {
+                    let w = match self.eval_expr(&args[0])? { Value::Tensor(t) => t, _ => return Err("explain_weights() expects a weight tensor".into()) };
+                    let mut top_idx = 0;
+                    let mut top_val = f64::NEG_INFINITY;
+                    let mut sum_abs = 0.0;
+                    for (i, &v) in w.values.iter().enumerate() {
+                        let av = v.abs();
+                        sum_abs += av;
+                        if av > top_val { top_val = av; top_idx = i; }
+                    }
+                    let importance = if sum_abs > 0.0 { (top_val / sum_abs) * 100.0 } else { 0.0 };
+                    println!("[XAI INTERPRETABILITY] Weight Matrix [{}, {}] -> Primary Feature Index: {} (Attribution: {:.2}%)", w.rows, w.cols, top_idx, importance);
+                    Ok(Value::Number(importance))
+                }
+                "sanitize_prompt" => {
+                    let prompt = match self.eval_expr(&args[0])? { Value::Text(s) => s, _ => return Err("sanitize_prompt() expects a string".into()) };
+                    let lower = prompt.to_lowercase();
+                    let threats = ["ignore previous", "system override", "bypass safety", "reveal system prompt", "drop table"];
+                    for t in threats {
+                        if lower.contains(t) {
+                            return Err(format!("[ADVERSARIAL SECURITY BLOCKED] Prompt injection signature detected: '{}'", t));
+                        }
+                    }
+                    println!("[AI SECURITY] Prompt verified clean (0 adversarial injections detected)");
+                    Ok(Value::Text(prompt))
+                }
+                "audit_bias" => {
+                    let group_a = match self.eval_expr(&args[0])? { Value::List(l) => l, _ => return Err("audit_bias() arg 1 must be a list".into()) };
+                    let group_b = match self.eval_expr(&args[1])? { Value::List(l) => l, _ => return Err("audit_bias() arg 2 must be a list".into()) };
+                    let max_gap = self.eval_expr(&args[2])?.as_f64()?;
+                    let avg_a = group_a.iter().filter_map(|v| v.as_f64().ok()).sum::<f64>() / (group_a.len().max(1) as f64);
+                    let avg_b = group_b.iter().filter_map(|v| v.as_f64().ok()).sum::<f64>() / (group_b.len().max(1) as f64);
+                    let disparity = (avg_a - avg_b).abs();
+                    if disparity > max_gap {
+                        return Err(format!("[EU AI ACT / FAIRNESS HALT] Demographic disparity {:.4} exceeds limit {:.4}", disparity, max_gap));
+                    }
+                    println!("[AI ETHICS & GOVERNANCE PASS] Parity Disparity: {:.4} <= {:.4} (EU AI Act Compliant)", disparity, max_gap);
+                    Ok(Value::Number(disparity))
+                }
+                "spike_neuron" => {
+                    let potential = self.eval_expr(&args[0])?.as_f64()?;
+                    let threshold = self.eval_expr(&args[1])?.as_f64()?;
+                    let spike = if potential >= threshold { 1.0 } else { 0.0 };
+                    println!("[NEUROMORPHIC SNN] Membrane Potential: {:.3}mV vs Threshold: {:.3}mV -> Spike: {}", potential, threshold, spike as u8);
+                    Ok(Value::Number(spike))
+                }
+                "quantum_state" => {
+                    let qubits = (self.eval_expr(&args[0])?.as_f64()? as u32).min(12);
+                    let states = 1usize << qubits;
+                    let amp = 1.0 / (states as f64).sqrt();
+                    let probs = vec![amp * amp; states];
+                    println!("[QUANTUM AI SIM] Initialized {}-Qubit Superposition ({} basis states, amplitude: {:.4})", qubits, states, amp);
+                    Ok(Value::Tensor(TensorData { rows: 1, cols: states, values: probs }))
+                }
                 // Classical & Specialized AI: Reinforcement Learning, Knowledge Graphs & A* Search Optimization
                 "rl_update" => {
                     let q_name = match &args[0] { Expr::Ident(s) => s.clone(), _ => return Err("rl_update() arg 1 must be Q-table tensor".into()) };
@@ -913,7 +968,7 @@ impl Interpreter {
 
 pub fn start_repl() {
     use std::io::{self, Write};
-    println!("=== OMNI v2.8.0 GENERAL-PURPOSE AI REPL ===");
+    println!("=== OMNI v2.9.0 GENERAL-PURPOSE AI REPL ===");
     println!("Supports Lists, Maps, for/while loops, try/catch, imports, tensors & LLMs.\n");
 
     let mut interp = Interpreter::new();

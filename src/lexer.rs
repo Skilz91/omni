@@ -115,6 +115,16 @@ pub enum Token {
     KgQuery,
     #[token("astar_path")]
     AstarPath,
+    #[token("explain_weights")]
+    ExplainWeights,
+    #[token("sanitize_prompt")]
+    SanitizePrompt,
+    #[token("audit_bias")]
+    AuditBias,
+    #[token("spike_neuron")]
+    SpikeNeuron,
+    #[token("quantum_state")]
+    QuantumState,
     // Data Types
     #[token("f16")]
     F16,
