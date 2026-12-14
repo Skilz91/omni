@@ -1,0 +1,31 @@
+// OMNI v3.1.0: Data Science Statistics, K-Means Clustering & C-Level Bitwise Systems Math
+model DataScienceAndSystemsLab {
+    // 1. Exploratory Data Science Statistics
+    temp_series = [21.5, 22.0, 23.8, 25.1, 26.4, 28.0]
+    load_series = [410.0, 425.0, 460.0, 495.0, 520.0, 560.0]
+
+    avg_temp = mean(temp_series)
+    spread_temp = std_dev(temp_series)
+    pearson_r = correlate(temp_series, load_series)
+
+    // 2. Z-Score Feature Normalization & Unsupervised K-Means Clustering
+    raw_features: tensor<f32, [1, 6]>
+    load(raw_features, "grid_telemetry.csv")
+    scaled_features = normalize(raw_features)
+    clusters = kmeans(raw_features, 2, 10)
+    primary_centroid = clusters[0]
+
+    // 3. C-Level Low-Level Bitwise Register Operations
+    status_flags = bit_or(4, 1)
+    masked_flag = bit_and(status_flags, 5)
+    shifted_reg = bit_shift(masked_flag, 2)
+
+    rule DataScienceGuard(pearson_r, shifted_reg) {
+        require pearson_r > 0.90 && shifted_reg == 20
+    }
+
+    verdict = llm_constrained(
+        "Pearson correlation r={pearson_r}, primary cluster={primary_centroid}, register={shifted_reg}. Select action.",
+        "PUBLISH_MODEL | REBALANCE_FEATURES | FLAG_OUTLIER"
+    )
+}

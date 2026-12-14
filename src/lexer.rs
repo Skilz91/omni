@@ -129,6 +129,24 @@ pub enum Token {
     LoadHf,
     #[token("onnx_infer")]
     OnnxInfer,
+    #[token("mean")]
+    Mean,
+    #[token("std_dev")]
+    StdDev,
+    #[token("correlate")]
+    Correlate,
+    #[token("normalize")]
+    Normalize,
+    #[token("kmeans")]
+    Kmeans,
+    #[token("bit_and")]
+    BitAnd,
+    #[token("bit_or")]
+    BitOr,
+    #[token("bit_xor")]
+    BitXor,
+    #[token("bit_shift")]
+    BitShift,
     // Data Types
     #[token("f16")]
     F16,

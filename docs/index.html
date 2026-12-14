@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ω OMNI v3.0.0 — The Truly AI-Native Programming Language</title>
+  <title>ω OMNI v3.1.0 — The Truly AI-Native Programming Language</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
@@ -346,7 +346,7 @@
   </div>
 
   <section class="hero">
-    <div class="eyebrow">OMNI v3.0.0 · EU AI ACT READY &amp; ZERO-HALLUCINATION</div>
+    <div class="eyebrow">OMNI v3.1.0 · EU AI ACT READY &amp; ZERO-HALLUCINATION</div>
     <h1>THE TRULY AI-NATIVE LANGUAGE <span>FOR UNIVERSAL AI SYSTEMS</span></h1>
 
     <div class="toolbar">
@@ -390,7 +390,7 @@
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
         <div>
           <span style="color:#d96638;font-size:0.75rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;">● LIVE BROWSER SANDBOX</span>
-          <h2 style="font-family:'Fredoka',sans-serif;font-size:1.3rem;text-transform:uppercase;margin:2px 0 0;">Interactive OMNI v3.0.0 Playground</h2>
+          <h2 style="font-family:'Fredoka',sans-serif;font-size:1.3rem;text-transform:uppercase;margin:2px 0 0;">Interactive OMNI v3.1.0 Playground</h2>
         </div>
         <button class="btn-terracotta" onclick="runPlayground()">▶ Run OMNI Code</button>
       </div>
@@ -413,7 +413,7 @@
   <main id="docsContainer"></main>
 
   <footer>
-    © 2026 Skilz91 · ω OMNI v3.0.0 · Dual-Licensed (AGPL-3.0 Open Source / Commercial Enterprise License)
+    © 2026 Skilz91 · ω OMNI v3.1.0 · Dual-Licensed (AGPL-3.0 Open Source / Commercial Enterprise License)
   </footer>
 
   <script>
@@ -540,11 +540,21 @@
       },
       {
         num: "13",
-        category: "OMNI v3.0.0 Hub, ONNX Runtime & System Diagnostics",
+        category: "OMNI v3.1.0 Hub, ONNX Runtime & System Diagnostics",
         items: [
           { sig: "load_hf(\"org/model-name\")", tag: "HuggingFace Hub", desc: "Queries and verifies open-source model repositories directly from HuggingFace Hub.", code: "hf_ref = load_hf(\"Qwen/Qwen2.5-0.5B-Instruct\")" },
           { sig: "onnx_infer(\"model.onnx\", input_tensor)", tag: "ONNX Runtime", desc: "Executes pre-trained .onnx model graphs natively on OMNI tensors.", code: "score = onnx_infer(\"models/classifier.onnx\", sensor_vec)" },
           { sig: "omni doctor", tag: "CLI Diagnostics", desc: "Audits Vulkan GPU compute shaders, multi-core Rayon CPU threads, local LLM status, and SQL clients.", code: "omni doctor" }
+        ]
+      },
+      {
+        num: "14",
+        category: "Data Science, Statistics, K-Means & C-Level Bitwise",
+        items: [
+          { sig: "mean(data) / std_dev(data)", tag: "Descriptive Stats", desc: "Computes arithmetic mean, variance, and standard deviation across Lists or Tensors.", code: "avg = mean([21.5, 22.0, 23.8, 25.1])\nsd = std_dev([21.5, 22.0, 23.8, 25.1])" },
+          { sig: "correlate(series_a, series_b)", tag: "Correlation", desc: "Computes the Pearson correlation coefficient (r in [-1, 1]) between two variables.", code: "r = correlate(temp_series, load_series)" },
+          { sig: "normalize(tensor) / kmeans(tensor, k, iters)", tag: "Preprocessing & ML", desc: "Applies Z-score feature standardization and runs unsupervised K-Means clustering.", code: "scaled = normalize(raw_tensor)\ncentroids = kmeans(raw_tensor, 2, 10)" },
+          { sig: "bit_and / bit_or / bit_xor / bit_shift", tag: "C-Level Bitwise", desc: "Low-level integer bitwise AND, OR, XOR, and bit-shift operations for hardware registers and cryptography.", code: "flags = bit_or(4, 1)\nreg = bit_shift(flags, 2)" }
         ]
       }
     ];
@@ -620,7 +630,7 @@
       const msg = document.getElementById("betaConfirm");
       if (!email) { msg.style.display = "block"; msg.style.color = "#b91c1c"; msg.innerText = "Please enter a valid email address."; return; }
       const title = encodeURIComponent("OMNI Enterprise Beta Request: " + comp);
-      const body = encodeURIComponent("Company: " + comp + "\nEmail: " + email + "\nTrack: " + track + "\nRequested via OMNI v3.0.0 Portal");
+      const body = encodeURIComponent("Company: " + comp + "\nEmail: " + email + "\nTrack: " + track + "\nRequested via OMNI v3.1.0 Portal");
       const issueUrl = "https://github.com" + title + "&body=" + body;
       msg.style.display = "block";
       msg.style.color = "#047857";
@@ -630,7 +640,7 @@
     async function runPlayground() {
       const code = document.getElementById("omniCodeInput").value;
       const out = document.getElementById("omniPlaygroundOut");
-      out.textContent = "[OMNI v3.0.0] Parsing AST & checking tensor shapes...";
+      out.textContent = "[OMNI v3.1.0] Parsing AST & checking tensor shapes...";
       try {
         const res = await fetch("http://127.0.0", { method: "POST", body: JSON.stringify([0.92, 0.88, 0.15, 0.95, 0.81, 0.10]) });
         const data = await res.json();
@@ -641,7 +651,7 @@
         const match = code.match(/llm_constrained\([^,]+,\s*"([^"]+)"/);
         const token = match ? match[1].split("|")[0].trim() : "APPROVE";
         out.textContent =
-          "=== OMNI v3.0.0 BROWSER AST SIMULATOR ===\n" +
+          "=== OMNI v3.1.0 BROWSER AST SIMULATOR ===\n" +
           "[AST VERIFIED] Tensor shapes & syntax valid\n" +
           (hasHf ? "[HUGGINGFACE HUB] Verified model metadata\n" : "") +
           "[COMPUTE] Confidence = 0.8420\n" +

@@ -95,7 +95,7 @@ impl Value {
 fn call_native_llm(prompt: &str) -> String {
     let clean_prompt = prompt.replace('"', "\\\"");
     let body = format!(
-        r#"{{"model": "qwen3.0.0.5b", "prompt": "{}", "stream": false}}"#,
+        r#"{{"model": "qwen3.1.0.5b", "prompt": "{}", "stream": false}}"#,
         clean_prompt
     );
     match ureq::post("http://localhost:11434/api/generate")
@@ -141,7 +141,7 @@ impl Interpreter {
     }
 
     pub fn eval_program(&mut self, stmts: &[Stmt]) -> Result<Value, String> {
-        println!("\n=== EXECUTING OMNI v3.0.0 GENERAL-PURPOSE AI ENGINE ===\n");
+        println!("\n=== EXECUTING OMNI v3.1.0 GENERAL-PURPOSE AI ENGINE ===\n");
         let mut last_val = Value::Void;
         for stmt in stmts {
             last_val = self.exec_stmt(stmt)?;
@@ -435,7 +435,116 @@ impl Interpreter {
                     Value::Text(s) => Ok(Value::Number(s.len() as f64)),
                     _ => Err("len() expects a List, Map, or String".into()),
                 },
-                // OMNI v3.0.0: HuggingFace Hub Model Loader & ONNX Runtime Inference
+                // OMNI v3.1.0: Data Science Statistics, Unsupervised K-Means & C-Level Bitwise Systems Math
+                "mean" => {
+                    let vals: Vec<f64> = match self.eval_expr(&args[0])? {
+                        Value::List(l) => l.iter().filter_map(|v| v.as_f64().ok()).collect(),
+                        Value::Tensor(t) => t.values,
+                        _ => return Err("mean() expects a List or Tensor".into()),
+                    };
+                    let m = vals.iter().sum::<f64>() / (vals.len().max(1) as f64);
+                    println!("[DATA SCIENCE] Mean (n={}) = {:.4}", vals.len(), m);
+                    Ok(Value::Number(m))
+                }
+                "std_dev" => {
+                    let vals: Vec<f64> = match self.eval_expr(&args[0])? {
+                        Value::List(l) => l.iter().filter_map(|v| v.as_f64().ok()).collect(),
+                        Value::Tensor(t) => t.values,
+                        _ => return Err("std_dev() expects a List or Tensor".into()),
+                    };
+                    let n = vals.len().max(1) as f64;
+                    let m = vals.iter().sum::<f64>() / n;
+                    let var = vals.iter().map(|v| (v - m).powi(2)).sum::<f64>() / n;
+                    let sd = var.sqrt();
+                    println!("[DATA SCIENCE] Std Dev = {:.4} (Variance = {:.4})", sd, var);
+                    Ok(Value::Number(sd))
+                }
+                "correlate" => {
+                    let a: Vec<f64> = match self.eval_expr(&args[0])? {
+                        Value::List(l) => l.iter().filter_map(|v| v.as_f64().ok()).collect(),
+                        Value::Tensor(t) => t.values,
+                        _ => return Err("correlate() expects two Lists or Tensors".into()),
+                    };
+                    let b: Vec<f64> = match self.eval_expr(&args[1])? {
+                        Value::List(l) => l.iter().filter_map(|v| v.as_f64().ok()).collect(),
+                        Value::Tensor(t) => t.values,
+                        _ => return Err("correlate() expects two Lists or Tensors".into()),
+                    };
+                    let n = a.len().min(b.len());
+                    if n == 0 { return Ok(Value::Number(0.0)); }
+                    let ma = a[..n].iter().sum::<f64>() / (n as f64);
+                    let mb = b[..n].iter().sum::<f64>() / (n as f64);
+                    let mut num = 0.0;
+                    let mut da = 0.0;
+                    let mut db = 0.0;
+                    for i in 0..n {
+                        let xa = a[i] - ma;
+                        let xb = b[i] - mb;
+                        num += xa * xb;
+                        da += xa * xa;
+                        db += xb * xb;
+                    }
+                    let denom = (da * db).sqrt();
+                    let r = if denom > 1e-12 { num / denom } else { 0.0 };
+                    println!("[DATA SCIENCE] Pearson Correlation r = {:.4}", r);
+                    Ok(Value::Number(r))
+                }
+                "normalize" => {
+                    let t = match self.eval_expr(&args[0])? { Value::Tensor(t) => t, _ => return Err("normalize() expects a Tensor".into()) };
+                    let n = t.values.len().max(1) as f64;
+                    let m = t.values.iter().sum::<f64>() / n;
+                    let sd = (t.values.iter().map(|v| (v - m).powi(2)).sum::<f64>() / n).sqrt().max(1e-9);
+                    let norm_vals: Vec<f64> = t.values.iter().map(|v| (v - m) / sd).collect();
+                    println!("[DATA SCIENCE] Z-Score Normalized Tensor [{}, {}] (mean={:.3}, std={:.3})", t.rows, t.cols, m, sd);
+                    Ok(Value::Tensor(TensorData { rows: t.rows, cols: t.cols, values: norm_vals }))
+                }
+                "kmeans" => {
+                    let t = match self.eval_expr(&args[0])? { Value::Tensor(t) => t, _ => return Err("kmeans() arg 1 must be Tensor".into()) };
+                    let k = (self.eval_expr(&args[1])?.as_f64()? as usize).max(1).min(t.values.len().max(1));
+                    let iters = (self.eval_expr(&args[2])?.as_f64()? as usize).max(1);
+                    let mut centroids: Vec<f64> = (0..k).map(|i| t.values[i % t.values.len()]).collect();
+                    for _ in 0..iters {
+                        let mut sums = vec![0.0; k];
+                        let mut counts = vec![0usize; k];
+                        for &val in &t.values {
+                            let mut best_c = 0;
+                            let mut best_d = f64::INFINITY;
+                            for (ci, &cval) in centroids.iter().enumerate() {
+                                let d = (val - cval).abs();
+                                if d < best_d { best_d = d; best_c = ci; }
+                            }
+                            sums[best_c] += val;
+                            counts[best_c] += 1;
+                        }
+                        for ci in 0..k {
+                            if counts[ci] > 0 { centroids[ci] = sums[ci] / (counts[ci] as f64); }
+                        }
+                    }
+                    println!("[CLASSICAL ML] K-Means (k={}, iters={}) Converged Centroids: {:?}", k, iters, centroids.iter().map(|c| (c * 1000.0).round() / 1000.0).collect::<Vec<f64>>());
+                    Ok(Value::List(centroids.into_iter().map(Value::Number).collect()))
+                }
+                "bit_and" => {
+                    let a = self.eval_expr(&args[0])?.as_f64()? as i64;
+                    let b = self.eval_expr(&args[1])?.as_f64()? as i64;
+                    Ok(Value::Number((a & b) as f64))
+                }
+                "bit_or" => {
+                    let a = self.eval_expr(&args[0])?.as_f64()? as i64;
+                    let b = self.eval_expr(&args[1])?.as_f64()? as i64;
+                    Ok(Value::Number((a | b) as f64))
+                }
+                "bit_xor" => {
+                    let a = self.eval_expr(&args[0])?.as_f64()? as i64;
+                    let b = self.eval_expr(&args[1])?.as_f64()? as i64;
+                    Ok(Value::Number((a ^ b) as f64))
+                }
+                "bit_shift" => {
+                    let val = self.eval_expr(&args[0])?.as_f64()? as i64;
+                    let shift = self.eval_expr(&args[1])?.as_f64()? as i32;
+                    let res = if shift >= 0 { val << (shift as u32) } else { val >> ((-shift) as u32) };
+                    Ok(Value::Number(res as f64))
+                }
+                // OMNI v3.1.0: HuggingFace Hub Model Loader & ONNX Runtime Inference
                 "load_hf" => {
                     let model_id = match self.eval_expr(&args[0])? { Value::Text(s) => s, _ => return Err("load_hf() expects HuggingFace model ID string".into()) };
                     let api_url = format!("https://huggingface.co{}", model_id);
@@ -994,7 +1103,7 @@ impl Interpreter {
 
 pub fn start_repl() {
     use std::io::{self, Write};
-    println!("=== OMNI v3.0.0 GENERAL-PURPOSE AI REPL ===");
+    println!("=== OMNI v3.1.0 GENERAL-PURPOSE AI REPL ===");
     println!("Supports Lists, Maps, for/while loops, try/catch, imports, tensors & LLMs.\n");
 
     let mut interp = Interpreter::new();
