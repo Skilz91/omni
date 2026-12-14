@@ -5,25 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OMNI v2.8.0 — Complete AI Language & Standard Library</title>
   <style>
-    :root { --bg: #0b1120; --card: #131c31; --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --border: #1e293b; --code-bg: #060a14; }
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #0f172a; --border: #e2e8f0; --code-bg: #f1f5f9; }
     body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 0; line-height: 1.6; }
-    header { background: #0f172a; border-bottom: 1px solid var(--border); padding: 28px 20px; text-align: center; }
+    header { background: #ffffff; border-bottom: 1px solid var(--border); padding: 28px 20px; text-align: center; }
     header h1 { margin: 0; font-size: 2rem; color: var(--accent); }
     header p { color: var(--muted); max-width: 760px; margin: 8px auto 18px; }
     .toolbar { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; max-width: 780px; margin: 0 auto; }
-    input[type="search"] { flex: 1; min-width: 260px; padding: 12px 16px; border-radius: 8px; border: 1px solid #334155; background: var(--code-bg); color: var(--text); font-size: 15px; }
-    button { padding: 12px 18px; border-radius: 8px; border: none; background: var(--accent); color: #082f49; font-weight: 700; cursor: pointer; font-size: 14px; }
+    input[type="search"] { flex: 1; min-width: 260px; padding: 12px 16px; border-radius: 8px; border: 1px solid #cbd5e1; background: var(--code-bg); color: var(--text); font-size: 15px; }
+    button { padding: 12px 18px; border-radius: 8px; border: none; background: #0f172a; color: #ffffff; font-weight: 700; cursor: pointer; font-size: 14px; }
     main { max-width: 960px; margin: 32px auto; padding: 0 20px 60px; }
     .category { margin-bottom: 36px; }
-    .category h2 { border-bottom: 2px solid var(--border); padding-bottom: 8px; color: #7dd3fc; font-size: 1.35rem; }
+    .category h2 { border-bottom: 2px solid var(--border); padding-bottom: 8px; color: #0f172a; font-size: 1.35rem; }
     .fn-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; margin-bottom: 16px; }
     .fn-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .fn-sig { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.05rem; color: #34d399; font-weight: 700; }
-    .badge { background: #1e293b; color: #38bdf8; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
-    .fn-desc { color: #cbd5e1; margin: 8px 0 12px; font-size: 0.95rem; }
+    .fn-sig { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.05rem; color: #047857; font-weight: 700; }
+    .badge { background: #f1f5f9; color: #0369a1; border: 1px solid #cbd5e1; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .fn-desc { color: #334155; margin: 8px 0 12px; font-size: 0.95rem; }
     pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 0; position: relative; }
-    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9rem; color: #e2e8f0; }
-    .copy-btn { position: absolute; top: 8px; right: 8px; background: #1e293b; color: #cbd5e1; padding: 4px 10px; font-size: 12px; border-radius: 6px; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9rem; color: #0f172a; }
+    .copy-btn { position: absolute; top: 8px; right: 8px; background: #e2e8f0; color: #0f172a; padding: 4px 10px; font-size: 12px; border-radius: 6px; }
     @media print {
       body { background: #ffffff; color: #0f172a; }
       header { background: #ffffff; border-bottom: 2px solid #cbd5e1; }
