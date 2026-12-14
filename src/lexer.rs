@@ -125,6 +125,10 @@ pub enum Token {
     SpikeNeuron,
     #[token("quantum_state")]
     QuantumState,
+    #[token("load_hf")]
+    LoadHf,
+    #[token("onnx_infer")]
+    OnnxInfer,
     // Data Types
     #[token("f16")]
     F16,

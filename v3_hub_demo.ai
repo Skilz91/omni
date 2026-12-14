@@ -1,0 +1,21 @@
+// OMNI v3.0.0: HuggingFace Hub + ONNX Runtime + Formal Governance
+model OmniV3HubPipeline {
+    sensor_vec: tensor<f32, [1, 6]>
+    load(sensor_vec, "grid_telemetry.csv")
+
+    // 1. Connect & verify model from HuggingFace Hub
+    hf_model = load_hf("Qwen/Qwen2.5-0.5B-Instruct")
+
+    // 2. Run ONNX Runtime Inference on sensor tensor
+    onnx_conf = onnx_infer("models/anomaly_detector.onnx", sensor_vec)
+
+    // 3. Enforce Formal Safety Rule & Constrained Action
+    rule V3SafetyGate(onnx_conf) {
+        require onnx_conf > 0.10
+    }
+
+    decision = llm_constrained(
+        "Model {hf_model} ONNX score is {onnx_conf}. Select action.",
+        "DEPLOY_PRODUCTION | HOLD_AUDIT | ROLLBACK"
+    )
+}

@@ -437,7 +437,7 @@ impl<'a> Parser<'a> {
                 self.expect(Token::RBrace)?;
                 Ok(Expr::Map(entries))
             }
-            Some(tok @ (Token::Ident(_) | Token::Relu | Token::Softmax | Token::Mse | Token::Grad | Token::Train | Token::Infer | Token::Llm | Token::LlmConstrained | Token::Load | Token::Save | Token::Len | Token::Push | Token::Conv2d | Token::Pid | Token::Distance | Token::Lerp | Token::Clamp | Token::Random | Token::CaptureFrame | Token::LoadImage | Token::Shell | Token::SerialSend | Token::HttpGet | Token::Speak | Token::ListenMic | Token::SqlQuery | Token::MongoExec | Token::Tensor3d | Token::Conv3d | Token::Project3d | Token::LogicGate | Token::FftMagnitude | Token::CircuitSolve | Token::RlUpdate | Token::KgAssert | Token::KgQuery | Token::AstarPath | Token::ExplainWeights | Token::SanitizePrompt | Token::AuditBias | Token::SpikeNeuron | Token::QuantumState)) => {
+            Some(tok @ (Token::Ident(_) | Token::Relu | Token::Softmax | Token::Mse | Token::Grad | Token::Train | Token::Infer | Token::Llm | Token::LlmConstrained | Token::Load | Token::Save | Token::Len | Token::Push | Token::Conv2d | Token::Pid | Token::Distance | Token::Lerp | Token::Clamp | Token::Random | Token::CaptureFrame | Token::LoadImage | Token::Shell | Token::SerialSend | Token::HttpGet | Token::Speak | Token::ListenMic | Token::SqlQuery | Token::MongoExec | Token::Tensor3d | Token::Conv3d | Token::Project3d | Token::LogicGate | Token::FftMagnitude | Token::CircuitSolve | Token::RlUpdate | Token::KgAssert | Token::KgQuery | Token::AstarPath | Token::ExplainWeights | Token::SanitizePrompt | Token::AuditBias | Token::SpikeNeuron | Token::QuantumState | Token::LoadHf | Token::OnnxInfer)) => {
                 let name = match tok {
                     Token::Ident(s) => s,
                     Token::Relu => "relu".into(),
@@ -482,6 +482,8 @@ impl<'a> Parser<'a> {
                     Token::AuditBias => "audit_bias".into(),
                     Token::SpikeNeuron => "spike_neuron".into(),
                     Token::QuantumState => "quantum_state".into(),
+                    Token::LoadHf => "load_hf".into(),
+                    Token::OnnxInfer => "onnx_infer".into(),
                     _ => unreachable!(),
                 };
 
