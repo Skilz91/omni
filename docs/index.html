@@ -27,7 +27,6 @@
       padding: 0;
       line-height: 1.55;
     }
-    /* Top Charcoal Navigation Bar */
     .topbar {
       background: var(--nav-bg);
       color: #f6f2e9;
@@ -60,34 +59,27 @@
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 20px;
       font-size: 0.88rem;
       font-weight: 600;
     }
-    .nav-right a {
-      color: #e5e7eb;
-      text-decoration: none;
-    }
+    .nav-right a { color: #e5e7eb; text-decoration: none; }
     .nav-right a:hover { color: var(--terracotta); }
     .nav-btn {
       background: transparent;
       color: #f6f2e9;
       border: 1.5px solid #4b5563;
-      padding: 7px 16px;
+      padding: 7px 14px;
       border-radius: 8px;
       font-weight: 600;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       cursor: pointer;
     }
-    .nav-btn:hover {
-      border-color: var(--terracotta);
-      color: var(--terracotta);
-    }
+    .nav-btn:hover { border-color: var(--terracotta); color: var(--terracotta); }
 
-    /* Hero Section */
     .hero {
       max-width: 980px;
-      margin: 54px auto 42px;
+      margin: 48px auto 36px;
       padding: 0 24px;
       text-align: center;
     }
@@ -97,43 +89,38 @@
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       display: inline-flex;
       align-items: center;
       gap: 8px;
     }
-    .eyebrow::before {
-      content: "•";
-      font-size: 1.1rem;
-    }
+    .eyebrow::before { content: "•"; font-size: 1.1rem; }
     .hero h1 {
       font-family: "Fredoka", "Plus Jakarta Sans", sans-serif;
-      font-size: clamp(2.1rem, 4.8vw, 3.35rem);
+      font-size: clamp(2.1rem, 4.8vw, 3.3rem);
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.01em;
       line-height: 1.12;
-      margin: 0 0 28px;
+      margin: 0 0 26px;
       color: var(--charcoal);
     }
-    .hero h1 span {
-      color: var(--terracotta);
-    }
+    .hero h1 span { color: var(--terracotta); }
 
-    /* Search & PDF Toolbar */
-    .search-box {
-      max-width: 720px;
+    .toolbar {
+      max-width: 820px;
       margin: 0 auto;
       display: flex;
       gap: 10px;
+      flex-wrap: wrap;
       background: var(--cream-card);
       border: 2px solid var(--border);
       border-radius: 14px;
       padding: 8px;
       box-shadow: 4px 4px 0px var(--border);
     }
-    .search-box input {
+    .toolbar input {
       flex: 1;
+      min-width: 220px;
       border: none;
       background: transparent;
       padding: 10px 14px;
@@ -142,6 +129,17 @@
       font-family: inherit;
       outline: none;
     }
+    .btn-secondary {
+      background: var(--cream);
+      color: var(--charcoal);
+      border: 2px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: var(--code-bg); }
     .btn-terracotta {
       background: var(--terracotta);
       color: #ffffff;
@@ -151,117 +149,114 @@
       font-weight: 700;
       font-size: 0.88rem;
       cursor: pointer;
-      white-space: nowrap;
     }
     .btn-terracotta:hover { opacity: 0.92; }
 
-    /* Split Two-Column Showcase Bento Card (Matching Screenshot) */
-    .showcase-wrap {
-      max-width: 980px;
-      margin: 0 auto 44px;
-      padding: 0 24px;
-    }
-    .bento-split {
-      background: var(--cream-card);
-      border: 2px solid var(--border);
-      border-radius: 18px;
-      display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      overflow: hidden;
-    }
-    .bento-left {
-      padding: 36px 32px;
-      border-right: 2px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    .bento-left h2 {
-      font-family: "Fredoka", sans-serif;
-      font-size: 1.85rem;
-      text-transform: uppercase;
-      margin: 0 0 6px;
-      color: var(--charcoal);
-      line-height: 1.15;
-    }
-    .bento-subtitle {
-      color: var(--terracotta);
-      font-weight: 700;
-      font-size: 1.05rem;
-      margin: 0 0 14px;
-    }
-    .bento-left p {
-      color: var(--muted);
-      font-size: 0.94rem;
-      margin: 0;
-    }
-    .bento-right {
-      padding: 28px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      align-items: center;
-      background: var(--cream);
-    }
-    .mini-tile {
-      background: var(--cream-card);
-      border: 2px solid var(--border);
-      border-radius: 14px;
-      padding: 22px 10px;
-      text-align: center;
-      box-shadow: 3px 3px 0px var(--border);
-    }
-    .mini-tile-icon {
-      font-size: 1.65rem;
-      margin-bottom: 8px;
-      display: block;
-    }
-    .mini-tile-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--charcoal);
-    }
-
-    /* Main Library Sections */
     main {
       max-width: 980px;
-      margin: 0 auto 80px;
+      margin: 16px auto 80px;
       padding: 0 24px;
     }
-    .category { margin-top: 48px; }
-    .category-title {
-      font-family: "Fredoka", sans-serif;
-      font-size: 1.45rem;
-      text-transform: uppercase;
-      color: var(--charcoal);
-      margin: 0 0 18px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .category-title span {
-      color: var(--terracotta);
-    }
-    .fn-card {
+
+    /* Collapsible Topic Accordion */
+    details.topic-box {
       background: var(--cream-card);
       border: 2px solid var(--border);
-      border-radius: 14px;
-      padding: 20px 22px;
+      border-radius: 16px;
       margin-bottom: 18px;
-      box-shadow: 3px 3px 0px var(--border);
+      box-shadow: 4px 4px 0px var(--border);
+      overflow: hidden;
     }
-    .fn-header {
+    details.topic-box > summary {
+      list-style: none;
+      padding: 20px 24px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+      background: var(--cream-card);
+      transition: background 0.15s ease;
+    }
+    details.topic-box > summary::-webkit-details-marker { display: none; }
+    details.topic-box > summary:hover { background: #f2ece0; }
+    .topic-header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .topic-num {
+      font-family: "Fredoka", sans-serif;
+      color: var(--terracotta);
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+    .topic-title {
+      font-family: "Fredoka", sans-serif;
+      font-size: 1.3rem;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      font-weight: 700;
+    }
+    .topic-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .count-pill {
+      background: var(--cream);
+      border: 1.5px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .arrow-icon {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--terracotta);
+      transition: transform 0.2s ease;
+      display: inline-block;
+    }
+    details.topic-box[open] > summary .arrow-icon {
+      transform: rotate(180deg);
+    }
+    .topic-body {
+      padding: 8px 24px 24px;
+      border-top: 2px solid var(--border);
+      background: var(--cream);
+    }
+
+    /* Collapsible Subtopic Cards */
+    details.subtopic-card {
+      background: var(--cream-card);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      margin-top: 14px;
+      box-shadow: 2px 2px 0px var(--border);
+    }
+    details.subtopic-card > summary {
+      list-style: none;
+      padding: 14px 18px;
+      cursor: pointer;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
+      user-select: none;
+    }
+    details.subtopic-card > summary::-webkit-details-marker { display: none; }
+    details.subtopic-card > summary:hover { background: #f4efe4; border-radius: 10px; }
+    .sub-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       flex-wrap: wrap;
     }
     .fn-sig {
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       font-weight: 600;
       color: var(--charcoal);
     }
@@ -269,17 +264,29 @@
       background: var(--cream);
       border: 1.5px solid var(--border);
       color: var(--terracotta);
-      padding: 3px 11px;
+      padding: 2px 10px;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+    }
+    .sub-arrow {
+      font-size: 0.85rem;
+      color: var(--charcoal);
+      transition: transform 0.2s ease;
+    }
+    details.subtopic-card[open] > summary .sub-arrow {
+      transform: rotate(180deg);
+      color: var(--terracotta);
+    }
+    .sub-content {
+      padding: 0 18px 18px;
+      border-top: 1.5px dashed #cbd5e1;
     }
     .fn-desc {
       color: var(--muted);
-      font-size: 0.94rem;
-      margin: 10px 0 14px;
+      font-size: 0.93rem;
+      margin: 12px 0;
     }
     pre {
       background: var(--code-bg);
@@ -292,13 +299,13 @@
     }
     code {
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: var(--charcoal);
     }
     .copy-btn {
       position: absolute;
-      top: 9px;
-      right: 9px;
+      top: 8px;
+      right: 8px;
       background: var(--cream-card);
       border: 1.5px solid var(--border);
       color: var(--charcoal);
@@ -308,10 +315,8 @@
       border-radius: 6px;
       cursor: pointer;
     }
-    .copy-btn:hover {
-      background: var(--terracotta);
-      color: #ffffff;
-    }
+    .copy-btn:hover { background: var(--terracotta); color: #ffffff; }
+
     footer {
       background: var(--nav-bg);
       color: #d1d5db;
@@ -319,14 +324,11 @@
       padding: 28px 24px;
       font-size: 0.88rem;
     }
-    @media (max-width: 768px) {
-      .bento-split { grid-template-columns: 1fr; }
-      .bento-left { border-right: none; border-bottom: 2px solid var(--border); }
-    }
+
     @media print {
-      .topbar, .search-box, .copy-btn { display: none !important; }
+      .topbar, .toolbar, .copy-btn, .arrow-icon, .sub-arrow { display: none !important; }
       body { background: #ffffff; }
-      .fn-card, .bento-split, .mini-tile { box-shadow: none; break-inside: avoid; }
+      details.topic-box, details.subtopic-card { box-shadow: none; break-inside: avoid; }
     }
   </style>
 </head>
@@ -337,10 +339,9 @@
       <span>Omni</span>
     </a>
     <div class="nav-right">
-      <a href="#architecture">How Does It Work?</a>
-      <a href="#docsContainer">Standard Library</a>
+      <a href="#docsContainer">Library Topics</a>
       <a href="https://github.com" target="_blank">GitHub</a>
-      <button class="nav-btn" onclick="window.print()">Download PDF</button>
+      <button class="nav-btn" onclick="exportPdf()">Download PDF</button>
     </div>
   </div>
 
@@ -348,33 +349,11 @@
     <div class="eyebrow">INTRODUCING OMNI v2.9.0</div>
     <h1>THE TRULY AI-NATIVE LANGUAGE <span>FOR ZERO-PYTHON SYSTEMS</span></h1>
 
-    <div class="search-box">
-      <input type="search" id="searchBox" placeholder="Search functions (e.g., tensor, llm_constrained, explain_weights, conv3d, sql_query)..." oninput="filterDocs()" />
-      <button class="btn-terracotta" onclick="window.print()">Save as PDF</button>
-    </div>
-  </section>
-
-  <section class="showcase-wrap" id="architecture">
-    <div class="bento-split">
-      <div class="bento-left">
-        <h2>ALL THE AI PARADIGMS</h2>
-        <div class="bento-subtitle">None of the Python lock-in</div>
-        <p>Deep Learning, Constrained LLMs, Vision, Robotics, Quantum/XAI, and SQL. Omni compiles directly to native Rust &amp; Vulkan GPU shaders in one unified syntax.</p>
-      </div>
-      <div class="bento-right">
-        <div class="mini-tile">
-          <span class="mini-tile-icon">⚡</span>
-          <span class="mini-tile-label">VULKAN GPU</span>
-        </div>
-        <div class="mini-tile">
-          <span class="mini-tile-icon">🛡️</span>
-          <span class="mini-tile-label">FORMAL RULES</span>
-        </div>
-        <div class="mini-tile">
-          <span class="mini-tile-icon">🤖</span>
-          <span class="mini-tile-label">ROBOTICS &amp; 3D</span>
-        </div>
-      </div>
+    <div class="toolbar">
+      <input type="search" id="searchBox" placeholder="Search any topic or function (e.g., tensor, llm_constrained, explain_weights, conv3d)..." oninput="filterDocs()" />
+      <button class="btn-secondary" onclick="toggleAll(true)">Expand All ▼</button>
+      <button class="btn-secondary" onclick="toggleAll(false)">Collapse All ▲</button>
+      <button class="btn-terracotta" onclick="exportPdf()">Save as PDF</button>
     </div>
   </section>
 
@@ -388,64 +367,92 @@
     const DOCS = [
       {
         num: "01",
-        category: "Core Language, Structs & Control Flow",
+        category: "Core Architecture, Structs & Functions",
         items: [
-          { sig: "model Name { ... } / struct Name { ... }", tag: "Architecture", desc: "Defines executable AI model containers and data-oriented structs (accessed via obj.field).", code: "struct Node { W: tensor<f32, [6, 4]>, limit: f32 }\nn = Node { W: w1, limit: 0.30 }" },
-          { sig: "fn name(p1, p2) { ... return val }", tag: "Functions", desc: "Defines reusable parameterized functions with local scope and return values.", code: "fn predict(x, W) {\n    return infer(softmax(relu(x @ W)))\n}" },
-          { sig: "if / else / for / while / try / catch / import", tag: "General Purpose", desc: "Full control flow, dynamic Lists [a,b], Maps {\"k\":v}, error recovery, and module imports.", code: "import \"stdlib/core.ai\"\ntry { load(x, \"data.csv\") } catch err { load(x, \"fallback.csv\") }" }
+          { sig: "model Name { ... }", tag: "Architecture", desc: "Defines the primary executable AI container block.", code: "model MainAgent {\n    // tensors, rules, and execution logic\n}" },
+          { sig: "struct Name { field: type }", tag: "Data-Oriented", desc: "Groups tensors and parameters cleanly without OOP overhead. Accessed via dot notation (obj.field).", code: "struct GridNode { W: tensor<f32, [6, 4]>, limit: f32 }\nnode = GridNode { W: w1, limit: 0.30 }" },
+          { sig: "fn name(p1, p2) { ... return val }", tag: "Functions", desc: "Defines reusable parameterized functions with local variable scoping and return values.", code: "fn classify(x, W) {\n    return infer(softmax(relu(x @ W)))\n}" },
+          { sig: "import \"path/file.ai\"", tag: "Modules", desc: "Imports external OMNI modules or the official standard library (stdlib/core.ai).", code: "import \"stdlib/core.ai\"" }
         ]
       },
       {
         num: "02",
-        category: "Machine Learning, Deep Learning & GPU Compute",
+        category: "Collections, Loops, Branching & Error Recovery",
         items: [
-          { sig: "W: tensor<f32, [rows, cols]> / x @ W", tag: "GPU/CPU Tensors", desc: "Compile-time shape-verified tensors executed via WGSL Vulkan GPU shaders or multi-core Rayon CPU.", code: "W1: tensor<f32, [6, 4]>\nout = relu(x @ W1)" },
-          { sig: "epoch N { ... } / mse / grad / train / save / load", tag: "Autodiff Training", desc: "Chain-rule multi-layer backpropagation, gradient descent, and binary weight persistence.", code: "epoch 10 {\n    out = relu(x @ W1) @ W2\n    loss = mse(out, target)\n    train(W2, grad(loss, W2), 0.15)\n    train(W1, grad(loss, W1), 0.15)\n}" }
+          { sig: "List [a, b, c] / len(list) / push(list, item)", tag: "Collections", desc: "Creates dynamic arrays, measures length, and appends new elements at runtime.", code: "items = [10, 20, 30]\npush(items, 40)\ncount = len(items)" },
+          { sig: "Map {\"key\": value} / map[\"key\"]", tag: "Dictionary", desc: "Stores key-value configuration and metadata dictionaries.", code: "cfg = {\"region\": \"EU-North\", \"lr\": 0.05}\nreg = cfg[\"region\"]" },
+          { sig: "if cond { ... } else { ... }", tag: "Branching", desc: "Conditional execution supporting ==, !=, >, <, >=, <=, &&, and || operators.", code: "if conf >= 0.80 && loss < 0.05 {\n    status = \"PASS\"\n} else {\n    status = \"HOLD\"\n}" },
+          { sig: "for item in list { ... } / while cond { ... }", tag: "Loops", desc: "Iterates across Lists, Tensors, or conditional loops (with 10,000-iteration safety guard).", code: "for w in [w1, w2] {\n    total = total + classify(x, w)\n}" },
+          { sig: "try { ... } catch err { ... }", tag: "Error Handling", desc: "Catches file, network, or runtime exceptions gracefully without halting execution.", code: "try {\n    load(x, \"primary.csv\")\n} catch err {\n    load(x, \"backup.csv\")\n}" }
         ]
       },
       {
         num: "03",
-        category: "NLP, Generative LLMs & Formal Symbolic AI",
+        category: "Deep Learning, Autodiff & Vulkan GPU Compute",
         items: [
-          { sig: "llm(prompt) / llm_constrained(prompt, \"A | B\")", tag: "NLP & GenAI", desc: "Prompts local LLMs with live variable interpolation and formal post-decoder grammar locks.", code: "action = llm_constrained(\"Confidence {conf}. Choose.\", \"APPROVE | HOLD | REJECT\")" },
-          { sig: "infer(probs) / rule Guard(x) { require cond }", tag: "Symbolic Logic", desc: "Deduces probabilistic state confidence and enforces hard mathematical safety rules.", code: "rule Safety(conf, loss) {\n    require conf >= 0.35 && loss < 0.05\n}" }
+          { sig: "W: tensor<f32, [rows, cols]>", tag: "Tensors", desc: "Allocates 2D tensors with compile-time shape verification (supports f32, f16, bf16).", code: "W1: tensor<f32, [6, 4]>\nx: tensor<f32, [1, 6]>" },
+          { sig: "out = x @ W", tag: "Vulkan GPU / Rayon", desc: "Matrix multiplication accelerated by WGSL Vulkan GPU compute shaders and multi-core Rayon CPU.", code: "hidden = x @ W1" },
+          { sig: "relu(tensor) / softmax(tensor)", tag: "Activations", desc: "Applies Rectified Linear Unit or normalized Softmax probability distribution.", code: "probs = softmax(relu(x @ W1))" },
+          { sig: "epoch N { ... } / mse / grad / train", tag: "Chain-Rule Autodiff", desc: "Runs multi-epoch neural training with automatic chain-rule backpropagation across layers.", code: "epoch 10 {\n    out = relu(x @ W1) @ W2\n    loss = mse(out, target)\n    train(W2, grad(loss, W2), 0.15)\n    train(W1, grad(loss, W1), 0.15)\n}" },
+          { sig: "load(tensor, path) / save(tensor, path)", tag: "Persistence", desc: "Loads CSV datasets or saves/reloads trained .omni neural weights.", code: "save(W1, \"model_w1.omni\")\nload(W1, \"model_w1.omni\")" }
         ]
       },
       {
         num: "04",
-        category: "Reinforcement Learning, Knowledge Graphs & Search",
+        category: "Generative LLMs, Probability & Formal Symbolic Safety",
         items: [
-          { sig: "rl_update(q_table, state, action, reward, lr)", tag: "Reinforcement Learning", desc: "Updates Q-Learning state-action reward tables for autonomous agents and game AI.", code: "q_table: tensor<f32, [4, 2]>\nq_val = rl_update(q_table, 0, 1, 10.0, 0.1)" },
-          { sig: "kg_assert(subj, rel, obj) / kg_query(subj, rel)", tag: "Knowledge Graphs", desc: "Builds semantic entity-relationship triples and queries connected facts.", code: "kg_assert(\"Falcon9\", \"uses_propellant\", \"RP1_LOX\")\nfuel = kg_query(\"Falcon9\", \"uses_propellant\")" },
-          { sig: "astar_path(start_x, start_y, goal_x, goal_y)", tag: "Search & Pathfinding", desc: "Computes optimal A* spatial navigation path cost between coordinates.", code: "cost = astar_path(0.0, 0.0, 12.0, 16.0)" }
+          { sig: "infer(probability_tensor)", tag: "Probabilistic AI", desc: "Deduces the highest-probability state index and returns its confidence score.", code: "confidence = infer(probs)" },
+          { sig: "rule Name(vars) { require expr }", tag: "Symbolic Logic", desc: "Enforces hard mathematical safety invariants. Halts execution if violated.", code: "rule SafetyGuard(confidence, loss) {\n    require confidence >= 0.35 && loss < 0.05\n}" },
+          { sig: "llm(\"Prompt with {var}\")", tag: "Generative LLM", desc: "Prompts the native LLM engine with automatic variable interpolation.", code: "report = llm(\"Grid confidence is {confidence}. Summarize.\")" },
+          { sig: "llm_constrained(prompt, \"A | B | C\")", tag: "Zero-Hallucination", desc: "Locks LLM output strictly to a formal grammar set of allowed tokens.", code: "decision = llm_constrained(\"Select mode.\", \"APPROVE | HOLD | SHUTDOWN\")" }
         ]
       },
       {
         num: "05",
-        category: "Computer Vision, 3D Video, Robotics & Engineering",
+        category: "Reinforcement Learning, Knowledge Graphs & Search",
         items: [
-          { sig: "capture_frame / load_image / conv2d / tensor3d / conv3d / project_3d", tag: "Vision & 3D", desc: "Processes 2D images, live camera video streams, 3D volumetric scans, and 3D-to-2D projections.", code: "frame = capture_frame(0, 6, 6)\nfeat = conv2d(frame, kernel)" },
-          { sig: "pid(target, cur, kp, ki, kd) / serial_send(port, cmd)", tag: "Robotics", desc: "Executes PID hardware control loops and sends UART serial commands to actuators.", code: "steer = pid(0.0, err, 0.5, 0.05, 0.1)\nserial_send(\"/dev/ttyUSB0\", \"STEER_OK\")" },
-          { sig: "logic_gate(gate, a, b) / fft_magnitude(sig) / circuit_solve(V, R)", tag: "EE & CompE", desc: "Simulates digital logic gates, FFT frequency spectra, and DC circuit current/power.", code: "bit = logic_gate(\"XOR\", 1.0, 0.0)\npower = circuit_solve(48.0, 6.0)" }
+          { sig: "rl_update(q_table, state, action, reward, lr)", tag: "Reinforcement Learning", desc: "Updates Q-Learning state-action reward matrices for autonomous agents.", code: "q_table: tensor<f32, [4, 2]>\nq_val = rl_update(q_table, 0, 1, 10.0, 0.1)" },
+          { sig: "kg_assert(subj, rel, obj) / kg_query(subj, rel)", tag: "Knowledge Graphs", desc: "Stores semantic entity-relationship triples and queries connected facts.", code: "kg_assert(\"Falcon9\", \"propellant\", \"RP1_LOX\")\nfuel = kg_query(\"Falcon9\", \"propellant\")" },
+          { sig: "astar_path(x1, y1, x2, y2)", tag: "Search Optimization", desc: "Computes optimal A* spatial pathfinding cost between coordinates.", code: "cost = astar_path(0.0, 0.0, 12.0, 16.0)" }
         ]
       },
       {
         num: "06",
-        category: "Enterprise Databases, Voice, Web & Bridges",
+        category: "Computer Vision, 3D Video & Game Development Math",
         items: [
-          { sig: "sql_query(conn, sql) / mongo_exec(uri, coll, json)", tag: "Databases", desc: "Connects to PostgreSQL, SQL Server (blocking DROP/DELETE), and MongoDB.", code: "rows = sql_query(\"postgres://localhost:5432/db\", \"SELECT * FROM logs\")" },
-          { sig: "speak(text) / listen_mic(secs) / shell(cmd) / http_get(url)", tag: "Voice & OS", desc: "Offline speech synthesis, voice input hooks, sandboxed OS commands, and HTTP fetching.", code: "speak(\"All systems verified.\")" },
-          { sig: "omni new / run / serve / web / build / repl", tag: "CLI & Bridges", desc: "Includes ready-to-use bridges/ for C, C++, C# (ASP.NET Core), Java, PHP, Python, and Next.js.", code: "omni serve industrial_agent.ai\nomni web industrial_agent.ai" }
+          { sig: "capture_frame(cam, rows, cols) / load_image(path, r, c)", tag: "Camera & Video", desc: "Captures live camera/video frames or decodes images into 2D tensors.", code: "frame = capture_frame(0, 6, 6)" },
+          { sig: "conv2d(img, kernel)", tag: "2D Vision", desc: "Extracts spatial feature maps from 2D images and video frames.", code: "features = conv2d(frame, edge_kernel)" },
+          { sig: "tensor3d(d, r, c) / conv3d(vol, kernel) / project_3d(x,y,z,f)", tag: "3D Spatial AI", desc: "Processes 3D volumetric video scans and projects 3D coordinates to 2D viewports.", code: "vol = tensor3d(4, 6, 6)\nfeat3d = conv3d(vol, kernel)\nxy = project_3d(12.5, 4.0, 25.0, 500.0)" },
+          { sig: "distance(x1,y1,x2,y2) / lerp(a,b,t) / clamp(v,min,max) / random()", tag: "Game Dev AI", desc: "Built-in spatial distance, linear interpolation, clamping, and stochastic RNG for 60 FPS game NPCs.", code: "dist = distance(10.0, 20.0, 14.0, 23.0)\nspeed = clamp(lerp(0.0, 100.0, 0.65), 10.0, 80.0)" }
         ]
       },
       {
         num: "07",
-        category: "XAI, Security, EU AI Act & Quantum/Neuromorphic",
+        category: "Robotics, Electrical & Computer Engineering",
         items: [
-          { sig: "explain_weights(weight_tensor)", tag: "Explainable AI (XAI)", desc: "Reverse-engineers trained neural weights to identify top contributing features and attribution percentages.", code: "top_pct = explain_weights(W1)" },
-          { sig: "sanitize_prompt(user_text)", tag: "Adversarial Security", desc: "Scans untrusted inputs for prompt injection and jailbreak attacks before LLM execution.", code: "clean = sanitize_prompt(raw_input)" },
-          { sig: "audit_bias(group_a, group_b, max_gap)", tag: "EU AI Act & Ethics", desc: "Audits demographic parity across groups and enforces regulatory fairness thresholds.", code: "gap = audit_bias([0.84, 0.88], [0.82, 0.85], 0.05)" },
+          { sig: "pid(target, current, kp, ki, kd)", tag: "Robotics Control", desc: "Computes PID feedback loop actuator signals for drones, vehicles, and robotic arms.", code: "steer = pid(0.0, 1.8, 0.45, 0.05, 0.12)" },
+          { sig: "serial_send(port, payload)", tag: "Hardware UART", desc: "Transmits hardware commands over USB/serial ports to microcontrollers (STM32/ESP32/Arduino).", code: "serial_send(\"/dev/ttyUSB0\", \"STEER_AVOID\")" },
+          { sig: "logic_gate(type, bit_a, bit_b)", tag: "Computer Eng", desc: "Simulates digital hardware logic gates (AND, OR, XOR, NAND, NOR) for FPGA/firmware verification.", code: "valid = logic_gate(\"XOR\", 1.0, 0.0)" },
+          { sig: "fft_magnitude(signal) / circuit_solve(volts, ohms)", tag: "Electrical Eng", desc: "Computes Discrete Fourier Transform frequency spectra and DC circuit current/power [amps, watts].", code: "spec = fft_magnitude(waveform)\npower = circuit_solve(48.0, 6.0)" }
+        ]
+      },
+      {
+        num: "08",
+        category: "Explainable AI (XAI), Security, EU AI Act & Quantum",
+        items: [
+          { sig: "explain_weights(weight_tensor)", tag: "Explainable AI", desc: "Reverse-engineers trained weight matrices to identify top feature indices and attribution %.", code: "top_pct = explain_weights(W1)" },
+          { sig: "sanitize_prompt(text)", tag: "AI Security", desc: "Detects and blocks adversarial prompt-injection and jailbreak strings before LLM execution.", code: "clean = sanitize_prompt(user_input)" },
+          { sig: "audit_bias(group_a, group_b, max_gap)", tag: "EU AI Act & Ethics", desc: "Audits statistical parity across demographic groups and halts if disparity exceeds threshold.", code: "gap = audit_bias([0.84, 0.88], [0.82, 0.85], 0.05)" },
           { sig: "spike_neuron(potential, thresh) / quantum_state(qubits)", tag: "Neuromorphic & Quantum", desc: "Simulates spiking neural network (SNN) membrane firing and multi-qubit quantum superposition states.", code: "spike = spike_neuron(0.78, 0.65)\nq_reg = quantum_state(3)" }
+        ]
+      },
+      {
+        num: "09",
+        category: "Databases, Voice, OS Automation, CLI & 7 Language Bridges",
+        items: [
+          { sig: "sql_query(conn, sql) / mongo_exec(uri, coll, json)", tag: "Databases", desc: "Queries PostgreSQL & SQL Server (with DROP/DELETE protection) and writes MongoDB documents.", code: "rows = sql_query(\"postgres://localhost:5432/db\", \"SELECT * FROM logs LIMIT 10\")" },
+          { sig: "speak(text) / listen_mic(secs) / shell(cmd) / http_get(url)", tag: "Voice & OS", desc: "Offline speech synthesis, microphone STT hooks, sandboxed terminal commands, and HTTP GET.", code: "speak(\"System status verified.\")" },
+          { sig: "omni new / run / serve / web / build / repl", tag: "CLI & Bridges", desc: "Full CLI toolchain plus ready-to-use bridges/ for C, C++, C# (ASP.NET Core), Java, PHP, Python, and Next.js.", code: "omni new my_app\nomni serve industrial_agent.ai\nomni web industrial_agent.ai\nomni build deep_omni.ai" }
         ]
       }
     ];
@@ -453,27 +460,67 @@
     function render(filter = "") {
       const container = document.getElementById("docsContainer");
       const q = filter.toLowerCase();
-      container.innerHTML = DOCS.map(cat => {
+      const isSearching = q.length > 0;
+      container.innerHTML = DOCS.map((cat, cIdx) => {
         const filtered = cat.items.filter(item =>
           item.sig.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) ||
           item.tag.toLowerCase().includes(q) || item.code.toLowerCase().includes(q)
         );
         if (!filtered.length) return "";
-        return `<section class="category"><h2 class="category-title"><span>${cat.num}.</span> ${cat.category}</h2>` + filtered.map(item => `
-          <div class="fn-card">
-            <div class="fn-header"><span class="fn-sig">${item.sig}</span><span class="badge">${item.tag}</span></div>
-            <p class="fn-desc">${item.desc}</p>
-            <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code>${item.code.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</code></pre>
-          </div>
-        `).join("") + `</section>`;
+        return `
+          <details class="topic-box" ${isSearching || cIdx === 0 ? "open" : ""}>
+            <summary>
+              <div class="topic-header-left">
+                <span class="topic-num">${cat.num}.</span>
+                <span class="topic-title">${cat.category}</span>
+              </div>
+              <div class="topic-meta">
+                <span class="count-pill">${filtered.length} subtopics</span>
+                <span class="arrow-icon">▼</span>
+              </div>
+            </summary>
+            <div class="topic-body">
+              ${filtered.map(item => `
+                <details class="subtopic-card" ${isSearching ? "open" : ""}>
+                  <summary>
+                    <div class="sub-left">
+                      <span class="fn-sig">${item.sig}</span>
+                      <span class="badge">${item.tag}</span>
+                    </div>
+                    <span class="sub-arrow">▼</span>
+                  </summary>
+                  <div class="sub-content">
+                    <p class="fn-desc">${item.desc}</p>
+                    <pre><button class="copy-btn" onclick="copyCode(event, this)">Copy</button><code>${item.code.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</code></pre>
+                  </div>
+                </details>
+              `).join("")}
+            </div>
+          </details>
+        `;
       }).join("");
     }
+
     function filterDocs() { render(document.getElementById("searchBox").value); }
-    function copyCode(btn) {
+
+    function toggleAll(openState) {
+      document.querySelectorAll("details.topic-box, details.subtopic-card").forEach(el => {
+        el.open = openState;
+      });
+    }
+
+    function exportPdf() {
+      toggleAll(true);
+      setTimeout(() => window.print(), 100);
+    }
+
+    function copyCode(e, btn) {
+      e.stopPropagation();
       navigator.clipboard.writeText(btn.nextElementSibling.innerText);
       btn.innerText = "Copied!";
       setTimeout(() => btn.innerText = "Copy", 1500);
     }
+
     render();
   </script>
 </body>
