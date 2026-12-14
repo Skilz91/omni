@@ -482,6 +482,17 @@
           { sig: "speak(text) / listen_mic(secs) / shell(cmd) / http_get(url)", tag: "Voice & OS", desc: "Offline speech synthesis, microphone STT hooks, sandboxed terminal commands, and HTTP GET.", code: "speak(\"System status verified.\")" },
           { sig: "omni new / run / serve / web / build / repl", tag: "CLI & Bridges", desc: "Full CLI toolchain plus ready-to-use bridges/ for C, C++, C# (ASP.NET Core), Java, PHP, Python, and Next.js.", code: "omni new my_app\nomni serve industrial_agent.ai\nomni web industrial_agent.ai\nomni build deep_omni.ai" }
         ]
+      },
+      {
+        num: "10",
+        category: "Web Frameworks (Next.js, React, JS) & Language Bridges",
+        items: [
+          { sig: "Next.js & React (TypeScript Client)", tag: "Web Frontend", desc: "Connects Next.js 15 / React 19 frontends directly to OMNI's CORS-enabled REST API (POST /predict).", code: "const res = await fetch(\"http://localhost:8080/predict\", {\n  method: \"POST\",\n  headers: { \"Content-Type\": \"application/json\" },\n  body: JSON.stringify([0.92, 0.88, 0.15, 0.95])\n});\nconst data = await res.json();" },
+          { sig: "omni web <file.ai> (Vanilla JS & HTML Generator)", tag: "Web Compiler", desc: "Auto-generates a typed TypeScript SDK (omniClient.ts) and zero-dependency browser UI.", code: "omni web industrial_agent.ai" },
+          { sig: "Python Integration (bridges/omni_python_bridge.py)", tag: "Python Bridge", desc: "Offloads heavy tensor math and formal safety rules from Python scripts to OMNI's Rust/GPU server.", code: "import urllib.request, json\nreq = urllib.request.Request(\"http://localhost:8080/predict\", data=json.dumps([0.9, 0.8]).encode())" },
+          { sig: "C# / ASP.NET Core & Visual Studio (bridges/OmniAspNetClient.cs)", tag: ".NET Bridge", desc: "Integrates OMNI neuro-symbolic verification into ASP.NET Core Minimal APIs and Visual Studio apps.", code: "var res = await httpClient.PostAsJsonAsync(\"http://localhost:8080/predict\", telemetry);" },
+          { sig: "Java / Spring Boot, PHP, C & C++ Bridges (bridges/)", tag: "Enterprise Bridges", desc: "Ready-to-use clients for Java HttpClient, PHP cURL, and native C/C++ binary execution.", code: "// C / C++ native binary execution\nsystem(\"omni run industrial_agent.ai\");" }
+        ]
       }
     ];
 
