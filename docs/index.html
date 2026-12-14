@@ -502,11 +502,15 @@
       },
       {
         num: "12",
-        category: "Enterprise Databases, CLI & 6 Language Bridges",
+        category: "Databases, CLI & 6 Enterprise Language Bridges",
         items: [
           { sig: "sql_query(conn, sql) / mongo_exec(uri, coll, json)", tag: "SQL & NoSQL", desc: "Queries PostgreSQL & SQL Server (with DROP/DELETE protection) and writes MongoDB documents.", code: "rows = sql_query(\"postgres://localhost:5432/db\", \"SELECT * FROM logs LIMIT 10\")" },
-          { sig: "Python, C# (ASP.NET Core), Java, C++, C & PHP Bridges", tag: "Language Bridges", desc: "Ready-to-use integration clients in bridges/ for Python, C#, Java, C++, C, and PHP.", code: "// Start API server for any language bridge:\nomni serve industrial_agent.ai" },
-          { sig: "omni new / run / serve / web / build / repl", tag: "OMNI CLI", desc: "Scaffolds projects, runs AST scripts, launches REST APIs, exports web apps, and compiles standalone binaries.", code: "omni new my_app\nomni build deep_omni.ai\nomni repl" }
+          { sig: "Python Client Bridge (bridges/omni_python_bridge.py)", tag: "Python", desc: "Offloads heavy tensor math and formal safety rules from Python scripts to OMNI's Rust/GPU server.", code: "import urllib.request, json\nreq = urllib.request.Request(\"http://localhost:8080/predict\", data=json.dumps([0.92, 0.88]).encode())\nprint(urllib.request.urlopen(req).read().decode())" },
+          { sig: "C# / ASP.NET Core & Visual Studio (bridges/OmniAspNetClient.cs)", tag: "C# / .NET", desc: "Integrates OMNI neuro-symbolic verification into ASP.NET Core Minimal APIs and Visual Studio apps.", code: "var response = await _http.PostAsJsonAsync(\"http://localhost:8080/predict\", telemetry);\nstring json = await response.Content.ReadAsStringAsync();" },
+          { sig: "Java / Spring Boot Client (bridges/OmniJavaClient.java)", tag: "Java", desc: "Connects Java 11+ and Spring Boot backends to OMNI via native java.net.http.HttpClient.", code: "HttpRequest req = HttpRequest.newBuilder().uri(URI.create(\"http://localhost:8080/predict\"))\n  .POST(HttpRequest.BodyPublishers.ofString(\"[0.92, 0.88]\")).build();" },
+          { sig: "C & C++ Native Binary Bridges (bridges/omni_c_bridge.c, .cpp)", tag: "C / C++", desc: "Executes compiled OMNI native executables directly from C, C++, Unreal Engine, or embedded firmware.", code: "#include <stdlib.h>\nint main() { return system(\"omni run industrial_agent.ai\"); }" },
+          { sig: "PHP / Laravel Client (bridges/omni_php_client.php)", tag: "PHP", desc: "Connects PHP and Laravel web backends to OMNI's verified JSON prediction endpoint via cURL.", code: "$ch = curl_init(\"http://localhost:8080/predict\");\ncurl_setopt($ch, CURLOPT_POSTFIELDS, json_encode([0.92, 0.88]));" },
+          { sig: "omni new / run / serve / web / build / repl", tag: "OMNI CLI", desc: "Scaffolds projects, runs AST scripts, launches REST APIs, exports web apps, and compiles standalone binaries.", code: "omni new my_app\nomni serve industrial_agent.ai\nomni build deep_omni.ai\nomni repl" }
         ]
       }
     ];
