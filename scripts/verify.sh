@@ -28,4 +28,4 @@ echo "| Metric | OMNI v3.2.0 (Pure Rust + GGUF Q4) | Python + PyTorch Baseline |
 echo "| :--- | :--- | :--- |"
 echo "| **Cold-Start + Inference + Guardrail** | **${ELAPSED_MS} ms** | ~2,450 ms |"
 echo "| **Binary / Container Footprint** | **~6.2 MB standalone** | ~3,800 MB (CUDA/Torch) |"
-echo "| **EU AI Act Formal Guardrails** | **Built-in (`rule` + `llm_constrained`)** | External library required |"
+echo "| **EU AI Act Formal Guardrails** | **Built-in (\`rule\` + \`llm_constrained\`)** | External library required |"

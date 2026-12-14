@@ -13,3 +13,11 @@ Unlike fragmented Python toolchains where LLMs can hallucinate or leak sensitive
 ## Licensing (Dual License)
 - **Open-Source Core:** Free for students, researchers, and AGPL-3.0 open-source projects (`LICENSE`).
 - **Commercial & Enterprise Use:** Proprietary/closed-source deployment requires a Commercial License (`COMMERCIAL_LICENSE.md`).
+
+## How OMNI Competes With PyTorch, Candle/Burn & Mojo
+
+| Framework | Core Stack | Main Weakness | How OMNI Wins |
+| :--- | :--- | :--- | :--- |
+| **PyTorch** | Python + C++/CUDA | Heavy multi-GB runtime, GIL bottlenecks, no native safety/audit guarantees. | Single-binary deployment (~6 MB), native Vulkan portability, and built-in EU AI Act audit logs. |
+| **Candle / Burn (Rust)** | Pure Rust + CUDA/WGPU | General-purpose ML libraries requiring verbose Rust boilerplate; lack native LLM guardrails. | Purpose-built AI DSL (`llm_constrained`, `rule`) that makes safe AI pipelines 10x shorter to write. |
+| **Mojo** | Custom MLIR/LLVM Compiler | Heavy compiler complexity, proprietary roots, focused mostly on low-level kernel authoring. | Clean Rust-backed architecture focused on end-to-end verifiable AI systems rather than register tuning. |
