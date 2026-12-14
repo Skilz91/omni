@@ -1,9 +1,10 @@
 [package]
 name = "omni"
-version = "3.2.0"
+version = "3.3.0"
 edition = "2021"
 
 [dependencies]
+memmap2 = "0.9"
 logos = "0.14"
 ureq = "2.10"
 rayon = "1.10"

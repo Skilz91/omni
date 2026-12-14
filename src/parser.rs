@@ -437,7 +437,7 @@ impl<'a> Parser<'a> {
                 self.expect(Token::RBrace)?;
                 Ok(Expr::Map(entries))
             }
-            Some(tok @ (Token::Ident(_) | Token::Relu | Token::Softmax | Token::Mse | Token::Grad | Token::Train | Token::Infer | Token::Llm | Token::LlmConstrained | Token::Load | Token::Save | Token::Len | Token::Push | Token::Conv2d | Token::Pid | Token::Distance | Token::Lerp | Token::Clamp | Token::Random | Token::CaptureFrame | Token::LoadImage | Token::Shell | Token::SerialSend | Token::HttpGet | Token::Speak | Token::ListenMic | Token::SqlQuery | Token::MongoExec | Token::Tensor3d | Token::Conv3d | Token::Project3d | Token::LogicGate | Token::FftMagnitude | Token::CircuitSolve | Token::RlUpdate | Token::KgAssert | Token::KgQuery | Token::AstarPath | Token::ExplainWeights | Token::SanitizePrompt | Token::AuditBias | Token::SpikeNeuron | Token::QuantumState | Token::LoadHf | Token::OnnxInfer | Token::LoadGguf | Token::Mean | Token::StdDev | Token::Correlate | Token::Normalize | Token::Kmeans | Token::BitAnd | Token::BitOr | Token::BitXor | Token::BitShift)) => {
+            Some(tok @ (Token::Ident(_) | Token::Relu | Token::Softmax | Token::Mse | Token::Grad | Token::Train | Token::Infer | Token::Llm | Token::LlmConstrained | Token::Load | Token::Save | Token::Len | Token::Push | Token::Conv2d | Token::Pid | Token::Distance | Token::Lerp | Token::Clamp | Token::Random | Token::CaptureFrame | Token::LoadImage | Token::Shell | Token::SerialSend | Token::HttpGet | Token::Speak | Token::ListenMic | Token::SqlQuery | Token::MongoExec | Token::Tensor3d | Token::Conv3d | Token::Project3d | Token::LogicGate | Token::FftMagnitude | Token::CircuitSolve | Token::RlUpdate | Token::KgAssert | Token::KgQuery | Token::AstarPath | Token::ExplainWeights | Token::SanitizePrompt | Token::AuditBias | Token::SpikeNeuron | Token::QuantumState | Token::LoadHf | Token::OnnxInfer | Token::LoadGguf | Token::LoadSafetensors | Token::Mean | Token::StdDev | Token::Correlate | Token::Normalize | Token::Kmeans | Token::BitAnd | Token::BitOr | Token::BitXor | Token::BitShift)) => {
                 let name = match tok {
                     Token::Ident(s) => s,
                     Token::Relu => "relu".into(),
@@ -485,6 +485,7 @@ impl<'a> Parser<'a> {
                     Token::LoadHf => "load_hf".into(),
                     Token::OnnxInfer => "onnx_infer".into(),
                     Token::LoadGguf => "load_gguf".into(),
+                    Token::LoadSafetensors => "load_safetensors".into(),
                     Token::Mean => "mean".into(),
                     Token::StdDev => "std_dev".into(),
                     Token::Correlate => "correlate".into(),

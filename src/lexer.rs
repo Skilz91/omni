@@ -131,6 +131,8 @@ pub enum Token {
     OnnxInfer,
     #[token("load_gguf")]
     LoadGguf,
+    #[token("load_safetensors")]
+    LoadSafetensors,
     #[token("mean")]
     Mean,
     #[token("std_dev")]

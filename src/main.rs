@@ -17,7 +17,7 @@ fn main() {
     let args: Vec<String> = env::args().collect();
 
     if args.len() >= 2 && args[1] == "doctor" {
-        println!("\n=== OMNI v3.2.0 SYSTEM & HARDWARE DIAGNOSTICS ===");
+        println!("\n=== OMNI v3.3.0 SYSTEM & HARDWARE DIAGNOSTICS ===");
         let cores = std::thread::available_parallelism().map(|n| n.get()).unwrap_or(1);
         println!("[OK] Multi-Core Rayon CPU Backend : {} logical cores available", cores);
         if crate::gpu::get_gpu().is_some() {
@@ -30,7 +30,7 @@ fn main() {
         let psql_ok = std::process::Command::new("which").arg("psql").output().map(|o| o.status.success()).unwrap_or(false);
         println!("[{}] PostgreSQL Client (psql)   : {}", if psql_ok { "OK" } else { "INFO" }, if psql_ok { "Installed" } else { "Not installed (Simulated SQL mode active)" });
         println!("[OK] EU AI Act & XAI Guardrails  : Active (audit_bias, sanitize_prompt, explain_weights)");
-        println!("=== DIAGNOSTICS COMPLETE: OMNI v3.2.0 READY ===\n");
+        println!("=== DIAGNOSTICS COMPLETE: OMNI v3.3.0 READY ===\n");
         return;
     }
     if args.len() >= 2 && args[1] == "repl" {
@@ -41,7 +41,7 @@ fn main() {
         let proj = &args[2];
         let _ = std::fs::create_dir_all(proj);
         let starter = format!(
-            "// Starter OMNI v3.2.0 Project: {}\nmodel {}Agent {{\n    x: tensor<f32, [1, 4]>\n    W: tensor<f32, [4, 2]>\n    probs = softmax(relu(x @ W))\n    conf = infer(probs)\n    rule SafeCheck(conf) {{\n        require conf > 0.20\n    }}\n    out = llm_constrained(\"Confidence is {{conf}}. Select status.\", \"READY | HOLD\")\n}}\n",
+            "// Starter OMNI v3.3.0 Project: {}\nmodel {}Agent {{\n    x: tensor<f32, [1, 4]>\n    W: tensor<f32, [4, 2]>\n    probs = softmax(relu(x @ W))\n    conf = infer(probs)\n    rule SafeCheck(conf) {{\n        require conf > 0.20\n    }}\n    out = llm_constrained(\"Confidence is {{conf}}. Select status.\", \"READY | HOLD\")\n}}\n",
             proj, proj
         );
         let _ = std::fs::write(format!("{}/main.ai", proj), starter);
@@ -51,7 +51,7 @@ fn main() {
     }
 
     if args.len() < 3 || (args[1] != "run" && args[1] != "build" && args[1] != "serve" && args[1] != "web") {
-        eprintln!("OMNI Industrial AI Compiler v3.2.0");
+        eprintln!("OMNI Industrial AI Compiler v3.3.0");
         eprintln!("Usage:");
         eprintln!("  omni repl              Start interactive AST AI shell");
         eprintln!("  omni run <file.ai>     Compile & execute an OMNI program");
@@ -66,7 +66,7 @@ fn main() {
     let source = fs::read_to_string(filename)
         .unwrap_or_else(|_| panic!("Error: Could not read OMNI file '{}'", filename));
 
-    println!("=== OMNI INDUSTRIAL AI COMPILER v3.2.0 ===");
+    println!("=== OMNI INDUSTRIAL AI COMPILER v3.3.0 ===");
     println!("Target File: {}\n", filename);
 
     let mut lexer = Token::lexer(&source);
