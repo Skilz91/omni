@@ -397,7 +397,7 @@
         num: "01",
         category: "Core Architecture, Structs & Functions",
         items: [
-          { sig: "model Name { ... }", tag: "Architecture", desc: "Defines the primary executable AI container block.", code: "model MainAgent {\n    // tensors, rules, and execution logic\n}" },
+          { sig: "model Name { ... }", tag: "Architecture", desc: "Defines the primary executable AI model block.", code: "model MainAgent {\n    // tensors, rules, and execution logic\n}" },
           { sig: "struct Name { field: type }", tag: "Data-Oriented", desc: "Groups tensors and parameters cleanly without OOP overhead. Accessed via dot notation (obj.field).", code: "struct GridNode { W: tensor<f32, [6, 4]>, limit: f32 }\nnode = GridNode { W: w1, limit: 0.30 }" },
           { sig: "fn name(p1, p2) { ... return val }", tag: "Functions", desc: "Defines reusable parameterized functions with local variable scoping and return values.", code: "fn classify(x, W) {\n    return infer(softmax(relu(x @ W)))\n}" },
           { sig: "import \"path/file.ai\"", tag: "Modules", desc: "Imports external OMNI modules or the official standard library (stdlib/core.ai).", code: "import \"stdlib/core.ai\"" }
@@ -416,10 +416,9 @@
       },
       {
         num: "03",
-        category: "Deep Learning, Autodiff & Vulkan GPU Compute",
+        category: "Machine Learning, Deep Learning & Vulkan GPU Compute",
         items: [
-          { sig: "W: tensor<f32, [rows, cols]>", tag: "Tensors", desc: "Allocates 2D tensors with compile-time shape verification (supports f32, f16, bf16).", code: "W1: tensor<f32, [6, 4]>\nx: tensor<f32, [1, 6]>" },
-          { sig: "out = x @ W", tag: "Vulkan GPU / Rayon", desc: "Matrix multiplication accelerated by WGSL Vulkan GPU compute shaders and multi-core Rayon CPU.", code: "hidden = x @ W1" },
+          { sig: "W: tensor<f32, [rows, cols]> / out = x @ W", tag: "Vulkan GPU / Rayon", desc: "Compile-time shape-verified 2D tensors accelerated via WGSL Vulkan GPU compute shaders and multi-core Rayon CPU.", code: "W1: tensor<f32, [6, 4]>\nhidden = x @ W1" },
           { sig: "relu(tensor) / softmax(tensor)", tag: "Activations", desc: "Applies Rectified Linear Unit or normalized Softmax probability distribution.", code: "probs = softmax(relu(x @ W1))" },
           { sig: "epoch N { ... } / mse / grad / train", tag: "Chain-Rule Autodiff", desc: "Runs multi-epoch neural training with automatic chain-rule backpropagation across layers.", code: "epoch 10 {\n    out = relu(x @ W1) @ W2\n    loss = mse(out, target)\n    train(W2, grad(loss, W2), 0.15)\n    train(W1, grad(loss, W1), 0.15)\n}" },
           { sig: "load(tensor, path) / save(tensor, path)", tag: "Persistence", desc: "Loads CSV datasets or saves/reloads trained .omni neural weights.", code: "save(W1, \"model_w1.omni\")\nload(W1, \"model_w1.omni\")" }
@@ -427,7 +426,7 @@
       },
       {
         num: "04",
-        category: "Generative LLMs, Probability & Formal Symbolic Safety",
+        category: "NLP, Generative LLMs & Formal Symbolic Safety",
         items: [
           { sig: "infer(probability_tensor)", tag: "Probabilistic AI", desc: "Deduces the highest-probability state index and returns its confidence score.", code: "confidence = infer(probs)" },
           { sig: "rule Name(vars) { require expr }", tag: "Symbolic Logic", desc: "Enforces hard mathematical safety invariants. Halts execution if violated.", code: "rule SafetyGuard(confidence, loss) {\n    require confidence >= 0.35 && loss < 0.05\n}" },
@@ -440,58 +439,66 @@
         category: "Reinforcement Learning, Knowledge Graphs & Search",
         items: [
           { sig: "rl_update(q_table, state, action, reward, lr)", tag: "Reinforcement Learning", desc: "Updates Q-Learning state-action reward matrices for autonomous agents.", code: "q_table: tensor<f32, [4, 2]>\nq_val = rl_update(q_table, 0, 1, 10.0, 0.1)" },
-          { sig: "kg_assert(subj, rel, obj) / kg_query(subj, rel)", tag: "Knowledge Graphs", desc: "Stores semantic entity-relationship triples and queries connected facts.", code: "kg_assert(\"Falcon9\", \"propellant\", \"RP1_LOX\")\nfuel = kg_query(\"Falcon9\", \"propellant\")" },
+          { sig: "kg_assert(subj, rel, obj) / kg_query(subj, rel)", tag: "Knowledge Graphs", desc: "Stores semantic entity-relationship triples for Aerospace, DNA, Chemistry, and Hardware parts.", code: "kg_assert(\"Falcon9\", \"propellant\", \"RP1_LOX\")\nfuel = kg_query(\"Falcon9\", \"propellant\")" },
           { sig: "astar_path(x1, y1, x2, y2)", tag: "Search Optimization", desc: "Computes optimal A* spatial pathfinding cost between coordinates.", code: "cost = astar_path(0.0, 0.0, 12.0, 16.0)" }
         ]
       },
       {
         num: "06",
-        category: "Computer Vision, 3D Video & Game Development Math",
+        category: "2D/3D Computer Vision, Videos & 3D Spatial AI",
         items: [
-          { sig: "capture_frame(cam, rows, cols) / load_image(path, r, c)", tag: "Camera & Video", desc: "Captures live camera/video frames or decodes images into 2D tensors.", code: "frame = capture_frame(0, 6, 6)" },
-          { sig: "conv2d(img, kernel)", tag: "2D Vision", desc: "Extracts spatial feature maps from 2D images and video frames.", code: "features = conv2d(frame, edge_kernel)" },
-          { sig: "tensor3d(d, r, c) / conv3d(vol, kernel) / project_3d(x,y,z,f)", tag: "3D Spatial AI", desc: "Processes 3D volumetric video scans and projects 3D coordinates to 2D viewports.", code: "vol = tensor3d(4, 6, 6)\nfeat3d = conv3d(vol, kernel)\nxy = project_3d(12.5, 4.0, 25.0, 500.0)" },
-          { sig: "distance(x1,y1,x2,y2) / lerp(a,b,t) / clamp(v,min,max) / random()", tag: "Game Dev AI", desc: "Built-in spatial distance, linear interpolation, clamping, and stochastic RNG for 60 FPS game NPCs.", code: "dist = distance(10.0, 20.0, 14.0, 23.0)\nspeed = clamp(lerp(0.0, 100.0, 0.65), 10.0, 80.0)" }
+          { sig: "capture_frame(cam_id, rows, cols) / load_image(path, r, c)", tag: "Live Video & Images", desc: "Captures real-time camera/video frames in loops or decodes image files into 2D tensors.", code: "while frame_idx < 10 {\n    frame = capture_frame(0, 6, 6)\n    frame_idx = frame_idx + 1\n}" },
+          { sig: "conv2d(img_tensor, kernel_tensor)", tag: "2D Image Vision", desc: "Extracts spatial edge, object, and defect features from 2D images and video frames.", code: "features = conv2d(frame, edge_kernel)" },
+          { sig: "tensor3d(depth, rows, cols) / conv3d(vol, kernel)", tag: "3D Video & Volumetric", desc: "Processes multi-frame 3D video volumes, LiDAR scans, and 3D ultrasonic aerospace/medical scans.", code: "video_vol = tensor3d(4, 6, 6)\nfeatures_3d = conv3d(video_vol, kernel_3d)" },
+          { sig: "project_3d(x, y, z, focal_length)", tag: "3D Spatial Projection", desc: "Projects 3D world coordinates (stars, satellites, 3D scenes) into 2D screen coordinates [u, v].", code: "screen_xy = project_3d(12.5, 4.0, 25.0, 500.0)" },
+          { sig: "distance / lerp / clamp / random", tag: "3D & Game Dev Math", desc: "Spatial distance, smooth movement interpolation, value clamping, and stochastic RNG for 60 FPS game NPCs.", code: "dist = distance(10.0, 20.0, 14.0, 23.0)\nspeed = clamp(lerp(0.0, 100.0, 0.65), 10.0, 80.0)" }
         ]
       },
       {
         num: "07",
-        category: "Robotics, Electrical & Computer Engineering",
+        category: "Sound, Music, Voice & Audio Signal Processing",
         items: [
-          { sig: "pid(target, current, kp, ki, kd)", tag: "Robotics Control", desc: "Computes PID feedback loop actuator signals for drones, vehicles, and robotic arms.", code: "steer = pid(0.0, 1.8, 0.45, 0.05, 0.12)" },
-          { sig: "serial_send(port, payload)", tag: "Hardware UART", desc: "Transmits hardware commands over USB/serial ports to microcontrollers (STM32/ESP32/Arduino).", code: "serial_send(\"/dev/ttyUSB0\", \"STEER_AVOID\")" },
-          { sig: "logic_gate(type, bit_a, bit_b)", tag: "Computer Eng", desc: "Simulates digital hardware logic gates (AND, OR, XOR, NAND, NOR) for FPGA/firmware verification.", code: "valid = logic_gate(\"XOR\", 1.0, 0.0)" },
-          { sig: "fft_magnitude(signal) / circuit_solve(volts, ohms)", tag: "Electrical Eng", desc: "Computes Discrete Fourier Transform frequency spectra and DC circuit current/power [amps, watts].", code: "spec = fft_magnitude(waveform)\npower = circuit_solve(48.0, 6.0)" }
+          { sig: "speak(text_with_vars)", tag: "Voice Synthesis (TTS)", desc: "Synthesizes spoken audio output with live variable interpolation for offline voice assistants.", code: "speak(\"System status verified. Action is {decision}.\")" },
+          { sig: "listen_mic(duration_seconds)", tag: "Speech-to-Text (STT)", desc: "Captures microphone voice commands for hands-free OS and database control.", code: "command = listen_mic(3)" },
+          { sig: "fft_magnitude(audio_waveform_tensor)", tag: "Sound & Music DSP", desc: "Computes Discrete Fourier Transform frequency spectra for musical instruments, pitch harmonics, and motor acoustics.", code: "spectrum = fft_magnitude(audio_wave)\ndominant_freq = infer(softmax(spectrum))" }
         ]
       },
       {
         num: "08",
-        category: "Explainable AI (XAI), Security, EU AI Act & Quantum",
+        category: "Cyber Security, Networking & Zero-Trust Defense",
         items: [
-          { sig: "explain_weights(weight_tensor)", tag: "Explainable AI", desc: "Reverse-engineers trained weight matrices to identify top feature indices and attribution %.", code: "top_pct = explain_weights(W1)" },
-          { sig: "sanitize_prompt(text)", tag: "AI Security", desc: "Detects and blocks adversarial prompt-injection and jailbreak strings before LLM execution.", code: "clean = sanitize_prompt(user_input)" },
-          { sig: "audit_bias(group_a, group_b, max_gap)", tag: "EU AI Act & Ethics", desc: "Audits statistical parity across demographic groups and halts if disparity exceeds threshold.", code: "gap = audit_bias([0.84, 0.88], [0.82, 0.85], 0.05)" },
-          { sig: "spike_neuron(potential, thresh) / quantum_state(qubits)", tag: "Neuromorphic & Quantum", desc: "Simulates spiking neural network (SNN) membrane firing and multi-qubit quantum superposition states.", code: "spike = spike_neuron(0.78, 0.65)\nq_reg = quantum_state(3)" }
+          { sig: "sanitize_prompt(untrusted_input)", tag: "AI Prompt Firewall", desc: "Detects and blocks adversarial prompt injections, system overrides, and SQL injection payloads.", code: "clean_prompt = sanitize_prompt(user_input)" },
+          { sig: "Network Anomaly & Intrusion Classification (tensor + rule)", tag: "SOC & Packet Defense", desc: "Classifies network traffic telemetry for DDoS/port-scan threats and locks zero-trust firewall actions.", code: "threat = infer(softmax(relu(net_packets @ ids_weights)))\nrule ZeroTrust(threat) { require threat < 0.85 }\naction = llm_constrained(\"Threat {threat}.\", \"ALLOW | RATE_LIMIT | ISOLATE_SUBNET\")" },
+          { sig: "http_get(url) / shell(cmd)", tag: "Network & OS Probes", desc: "Fetches remote security feeds/APIs and executes sandboxed defensive OS network diagnostics.", code: "status_page = http_get(\"https://example.com\")\nos_info = shell(\"uname -sr\")" }
         ]
       },
       {
         num: "09",
-        category: "Databases, Voice, OS Automation, CLI & 7 Language Bridges",
+        category: "Robotics, Electrical, Computer, Phone & Laptop Hardware",
         items: [
-          { sig: "sql_query(conn, sql) / mongo_exec(uri, coll, json)", tag: "Databases", desc: "Queries PostgreSQL & SQL Server (with DROP/DELETE protection) and writes MongoDB documents.", code: "rows = sql_query(\"postgres://localhost:5432/db\", \"SELECT * FROM logs LIMIT 10\")" },
-          { sig: "speak(text) / listen_mic(secs) / shell(cmd) / http_get(url)", tag: "Voice & OS", desc: "Offline speech synthesis, microphone STT hooks, sandboxed terminal commands, and HTTP GET.", code: "speak(\"System status verified.\")" },
-          { sig: "omni new / run / serve / web / build / repl", tag: "CLI & Bridges", desc: "Full CLI toolchain plus ready-to-use bridges/ for C, C++, C# (ASP.NET Core), Java, PHP, Python, and Next.js.", code: "omni new my_app\nomni serve industrial_agent.ai\nomni web industrial_agent.ai\nomni build deep_omni.ai" }
+          { sig: "pid(target, current, kp, ki, kd) / serial_send(port, cmd)", tag: "Robotics & Drones", desc: "Computes PID actuator control loops and sends UART serial packets to drones, robotic arms, and microcontrollers.", code: "steer = pid(0.0, 1.8, 0.45, 0.05, 0.12)\nserial_send(\"/dev/ttyUSB0\", \"STEER_AVOID\")" },
+          { sig: "circuit_solve(volts, ohms)", tag: "Electrical & Devices", desc: "Solves DC circuit current and thermal wattage [amps, watts] for phone/laptop USB-C PD chargers and battery packs.", code: "metrics = circuit_solve(20.0, 4.0)\nwatts = metrics[1]" },
+          { sig: "logic_gate(gate, bit_a, bit_b)", tag: "Computer Engineering", desc: "Simulates digital hardware logic gates (AND, OR, XOR, NAND, NOR) for FPGA, CPU ALU, and hardware interlocks.", code: "interlock = logic_gate(\"XOR\", 1.0, 0.0)" },
+          { sig: "Hardware & Chemical/DNA Knowledge Graphs (kg_assert)", tag: "Parts & Science", desc: "Models phone/laptop components, jet/rocket engine parts, chemical compounds, and DNA markers.", code: "kg_assert(\"Laptop_Pro_16\", \"battery_spec\", \"96Wh_LiPo\")\nspec = kg_query(\"Laptop_Pro_16\", \"battery_spec\")" }
         ]
       },
       {
         num: "10",
-        category: "Web Frameworks (Next.js, React, JS) & Language Bridges",
+        category: "Explainable AI (XAI), Alignment, EU AI Act & Quantum",
         items: [
+          { sig: "explain_weights(weight_tensor)", tag: "Explainable AI (XAI)", desc: "Reverse-engineers trained weight matrices to identify top feature indices and attribution percentages.", code: "top_pct = explain_weights(W1)" },
+          { sig: "audit_bias(group_a, group_b, max_gap)", tag: "EU AI Act & Ethics", desc: "Audits demographic parity across groups and enforces regulatory non-discrimination thresholds.", code: "gap = audit_bias([0.84, 0.88], [0.82, 0.85], 0.05)" },
+          { sig: "spike_neuron(potential, thresh) / quantum_state(qubits)", tag: "Neuromorphic & Quantum", desc: "Simulates spiking neural network (SNN) membrane firing and multi-qubit quantum superposition states.", code: "spike = spike_neuron(0.78, 0.65)\nq_reg = quantum_state(3)" }
+        ]
+      },
+      {
+        num: "11",
+        category: "Databases, Web Frameworks (Next.js, React, JS) & Bridges",
+        items: [
+          { sig: "sql_query(conn, sql) / mongo_exec(uri, coll, json)", tag: "SQL & NoSQL", desc: "Queries PostgreSQL & SQL Server (with DROP/DELETE protection) and writes MongoDB documents.", code: "rows = sql_query(\"postgres://localhost:5432/db\", \"SELECT * FROM logs LIMIT 10\")" },
           { sig: "Next.js & React (TypeScript Client)", tag: "Web Frontend", desc: "Connects Next.js 15 / React 19 frontends directly to OMNI's CORS-enabled REST API (POST /predict).", code: "const res = await fetch(\"http://localhost:8080/predict\", {\n  method: \"POST\",\n  headers: { \"Content-Type\": \"application/json\" },\n  body: JSON.stringify([0.92, 0.88, 0.15, 0.95])\n});\nconst data = await res.json();" },
           { sig: "omni web <file.ai> (Vanilla JS & HTML Generator)", tag: "Web Compiler", desc: "Auto-generates a typed TypeScript SDK (omniClient.ts) and zero-dependency browser UI.", code: "omni web industrial_agent.ai" },
-          { sig: "Python Integration (bridges/omni_python_bridge.py)", tag: "Python Bridge", desc: "Offloads heavy tensor math and formal safety rules from Python scripts to OMNI's Rust/GPU server.", code: "import urllib.request, json\nreq = urllib.request.Request(\"http://localhost:8080/predict\", data=json.dumps([0.9, 0.8]).encode())" },
-          { sig: "C# / ASP.NET Core & Visual Studio (bridges/OmniAspNetClient.cs)", tag: ".NET Bridge", desc: "Integrates OMNI neuro-symbolic verification into ASP.NET Core Minimal APIs and Visual Studio apps.", code: "var res = await httpClient.PostAsJsonAsync(\"http://localhost:8080/predict\", telemetry);" },
-          { sig: "Java / Spring Boot, PHP, C & C++ Bridges (bridges/)", tag: "Enterprise Bridges", desc: "Ready-to-use clients for Java HttpClient, PHP cURL, and native C/C++ binary execution.", code: "// C / C++ native binary execution\nsystem(\"omni run industrial_agent.ai\");" }
+          { sig: "Python, C# (ASP.NET Core), Java, C++, C & PHP Bridges", tag: "Enterprise Bridges", desc: "Ready-to-use integration clients in bridges/ for Python, C#, Java, C++, C, and PHP.", code: "omni new my_app\nomni serve industrial_agent.ai\nomni build deep_omni.ai" }
         ]
       }
     ];
