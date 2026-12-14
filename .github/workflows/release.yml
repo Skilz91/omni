@@ -53,5 +53,5 @@ jobs:
           context: .
           push: true
           tags: |
-            ghcr.io/${{ github.repository_owner }}/omni:latest
-            ghcr.io/${{ github.repository_owner }}/omni:${{ github.ref_name }}
+            ghcr.io/skilz91/omni:latest
+            ghcr.io/skilz91/omni:${{ github.ref_name }}
